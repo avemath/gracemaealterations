@@ -52,6 +52,8 @@ export async function POST(req: NextRequest) {
   // Wording, services and settings appear on many pages at once, so refresh
   // the whole site rather than guessing which pages a document touches.
   revalidatePath("/", "layout");
+  // Route handlers aren't under the layout: refresh the guide list the middleware reads.
+  revalidatePath("/api/guide-slugs");
   let type = "";
   try {
     type = String((JSON.parse(body) as { _type?: unknown })._type ?? "");

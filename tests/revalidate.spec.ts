@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { createHmac } from "crypto";
+import { signWebhook as sign } from "./helpers";
 
 /**
  * Publishing in the Studio refreshes the site through this hook; strangers
@@ -8,10 +8,6 @@ import { createHmac } from "crypto";
  */
 const secret = process.env.SANITY_REVALIDATE_SECRET;
 
-function sign(body: string, key: string, t = Date.now()) {
-  const v1 = createHmac("sha256", key).update(`${t}.${body}`).digest("base64url");
-  return `t=${t},v1=${v1}`;
-}
 
 test("the instant-update hook refuses unsigned calls", async ({ request }) => {
   const res = await request.post("/api/revalidate", { data: { _type: "siteSettings" } });
