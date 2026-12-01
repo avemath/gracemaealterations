@@ -1,4 +1,4 @@
-import { sanityClient } from "./sanity.client";
+import { sanityClient, getPreviewClient } from "./sanity.client";
 import { stripDraft, stripDraftBlocks } from "./draft";
 import {
   SITE,
@@ -230,6 +230,11 @@ export interface SanityValue {
  * With no project configured (local, tests) it returns null.
  */
 async function safeFetch<T>(query: string, params: Record<string, unknown> = {}): Promise<T | null> {
+  // Editing in the Studio's "Edit on the page": drafts, uncached, clickable.
+  if (await inDraftMode()) {
+    const preview = getPreviewClient();
+    if (preview) return (await preview.fetch<T>(query, params, { cache: "no-store" })) ?? null;
+  }
   const client = sanityClient;
   if (!client) return null;
   const delay = Number(process.env.SANITY_RETRY_DELAY_MS ?? 300);
@@ -247,7 +252,20 @@ async function safeFetch<T>(query: string, params: Record<string, unknown> = {})
   throw lastError;
 }
 
-/** A singleton document by id, published version only. */
+/**
+ * True only for someone the Studio has put into draft mode. Outside a request
+ * (building, the sitemap) Next has no draft mode to ask about, so it's false.
+ */
+async function inDraftMode(): Promise<boolean> {
+  try {
+    const { draftMode } = await import("next/headers");
+    return draftMode().isEnabled;
+  } catch {
+    return false;
+  }
+}
+
+/** A singleton document by id (with drafts, while editing on the page). */
 export async function fetchSingleton<T>(id: string): Promise<T | null> {
   if (!/^[A-Za-z][\w-]*$/.test(id)) return null;
   return safeFetch<T>(`*[_id == "${id}"][0]`);

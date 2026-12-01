@@ -1,6 +1,7 @@
 import { defineConfig } from "sanity";
 import { deskTool } from "sanity/desk";
 import { visionTool } from "@sanity/vision";
+import { presentationTool, defineLocations } from "sanity/presentation";
 import { schemaTypes } from "./sanity/schemaTypes";
 import { StartHere } from "./sanity/components/StartHere";
 
@@ -20,6 +21,47 @@ export default defineConfig({
   auth: { loginMethod: "token" },
 
   plugins: [
+    // First, so it's what opens: the site itself, where clicking any words
+    // opens the box that holds them, and changes show as you type. Publish
+    // when it looks right.
+    presentationTool({
+      name: "edit-on-page",
+      title: "Edit on the page",
+      previewUrl: {
+        initial: "/",
+        previewMode: { enable: "/api/draft-mode/enable", disable: "/api/draft-mode/disable" },
+      },
+      // "Used on" links at the top of each document, so it's one click from a
+      // service or a review to seeing it on the page.
+      resolve: {
+        locations: {
+          siteSettings: defineLocations({ message: "Used across the site", locations: [{ title: "Home", href: "/" }, { title: "Contact", href: "/contact" }] }),
+          homePage: defineLocations({ locations: [{ title: "Home", href: "/" }] }),
+          aboutPage: defineLocations({ locations: [{ title: "About", href: "/about" }] }),
+          servicesPage: defineLocations({ locations: [{ title: "Services", href: "/services" }] }),
+          contactPage: defineLocations({ locations: [{ title: "Contact", href: "/contact" }] }),
+          portfolioPage: defineLocations({ locations: [{ title: "Portfolio", href: "/portfolio" }] }),
+          policies: defineLocations({ locations: [{ title: "Policies", href: "/policies" }] }),
+          service: defineLocations({ locations: [{ title: "Services", href: "/services" }, { title: "Home", href: "/" }] }),
+          testimonial: defineLocations({ locations: [{ title: "Home", href: "/" }] }),
+          portfolioItem: defineLocations({ locations: [{ title: "Portfolio", href: "/portfolio" }] }),
+          faqItem: defineLocations({ locations: [{ title: "Contact", href: "/contact" }] }),
+          value: defineLocations({ locations: [{ title: "About", href: "/about" }] }),
+          siteText: defineLocations({ message: "Buttons and small print across the site", locations: [{ title: "Home", href: "/" }] }),
+          formsText: defineLocations({ locations: [{ title: "Contact", href: "/contact" }] }),
+          toolsText: defineLocations({ locations: [{ title: "Guides", href: "/guides" }] }),
+          bustleStyle: defineLocations({ locations: [{ title: "Bustle guide", href: "/guides/wedding-dress-bustle-types" }] }),
+          guide: defineLocations({
+            select: { title: "title", slug: "slug.current" },
+            resolve: (doc) => (doc?.slug ? { locations: [{ title: doc.title || "Guide", href: `/guides/${doc.slug}` }] } : null),
+          }),
+          landingPage: defineLocations({
+            select: { title: "title", slug: "slug.current" },
+            resolve: (doc) => (doc?.slug ? { locations: [{ title: doc.title || "Page", href: `/${doc.slug}` }] } : null),
+          }),
+        },
+      },
+    }),
     deskTool({
       structure: (S) =>
         S.list()

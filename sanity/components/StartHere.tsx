@@ -2,6 +2,14 @@ import { Box, Card, Heading, Stack, Text } from "@sanity/ui";
 
 const SECTIONS: { title: string; items: [string, string][] }[] = [
   {
+    title: "The easy way: Edit on the page",
+    items: [
+      ["Change any words you can see", "Open Edit on the page (top left of the Studio). It shows the site. Hover over any words and they get an outline; click them and the box that holds them opens beside the page. Type, watch the page change, then press Publish."],
+      ["Change a photo", "In Edit on the page, the list beside the page shows every document used on it. Open the one with the photo (Home Page, a Service, a Portfolio Photo) and swap the image there."],
+      ["Go to another page", "Click the site's own links inside Edit on the page, or type the address at the top of it."],
+    ],
+  },
+  {
     title: "Everyday changes",
     items: [
       ["What the gold box on the home page says", "Site Settings, first tab (What you're taking on): write the box in your own words, or hide it. Your words also show at the top of the contact page."],
