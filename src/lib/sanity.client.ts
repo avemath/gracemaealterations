@@ -56,7 +56,7 @@ export let sanityClient: SanityClient | null = getSanityClient();
  * Fields whose words the site compares or looks up rather than shows, so the
  * invisible edit links click-to-edit adds to text must stay off them.
  */
-const NOT_EDIT_LINKED = new Set(["waitlistServices", "source", "bustleStyle", "bustleTrain", "type", "code", "published"]);
+const NOT_EDIT_LINKED = new Set(["_edit", "waitlistServices", "source", "bustleStyle", "bustleTrain", "type", "code", "published"]);
 
 /**
  * Click-to-edit (the Studio's "Edit on the page"): the same reads, but of

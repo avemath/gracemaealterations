@@ -2,6 +2,12 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+## Click a photo to change it, December 2026
+
+- `feat: photos are clickable in Edit on the page`: hovering any Sanity photo there outlines it, and clicking opens its image field (portfolio photos, every page's hero and portraits, service cards, "Where fittings happen", guides, case studies, the before and after slider and the Instagram row). Each image query now returns the image's document `_id` and `_type` and its field path (photos in a list by `_key`), and `src/lib/editAttributes.ts` turns that into a `data-sanity` attribute (next-sanity's `createDataAttribute`) only in draft mode. Everyone else gets the data stripped before it reaches the page, so visitors' pages are unchanged.
+- Needs `SANITY_API_READ_TOKEN` in Vercel, like the rest of Edit on the page.
+- `test`: `unit/edit-attributes.test.mts` runs the real queries on the fixtures and checks each image's document, type and path, the draft-mode attribute and that visitors get none of it; `tests/click-to-edit.spec.ts` checks the five main pages carry no `data-sanity` or edit data.
+
 ## Portfolio on phones, December 2026
 
 - `change: two photos a row on phones`: /portfolio showed one photo per row below 640px, about 15,000px of scrolling; it is now two columns (about 7,200px). Tablets and computers keep their layout (two columns, then three).

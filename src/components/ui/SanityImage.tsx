@@ -88,6 +88,7 @@ export default function SanityImage({
           priority={priority}
           sizes={sizes ?? "(max-width: 768px) 100vw, 50vw"}
           aria-hidden={ariaHidden}
+          data-sanity={image._edit}
           {...blur}
         />
       );
@@ -109,6 +110,8 @@ export default function SanityImage({
         priority={priority}
         sizes={sizes ?? "(max-width: 768px) 100vw, 50vw"}
         aria-hidden={ariaHidden}
+        // Click-to-edit: only set while "Edit on the page" is on.
+        data-sanity={image._edit}
         {...blur}
       />
     );

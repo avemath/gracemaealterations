@@ -13,7 +13,7 @@ The Studio now opens on **Edit on the page**: the site itself, with your editing
 3. Type. The page changes as you type, but only you can see it.
 4. Press **Publish** when it looks right. The real site updates a moment later.
 
-To change a photo, use the list beside the page: it shows every document used on the page you're looking at (Home Page, a Service, a Portfolio Photo). Open it and swap the image.
+Photos work the same way: hover over one, click it, and its photo box opens on the right. Upload the new photo (or pick one you've used before), then press **Publish**. This works for every photo on the site, including the before and after slider and the Instagram row.
 
 You never have to know which document something lives in again. The old way (the lists on the left in **Content**) still works if you prefer it.
 
