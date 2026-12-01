@@ -2,10 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Headings are Newsreader and body copy is Figtree, both self-hosted and set
-   up in app/layout.tsx (Cormorant Garamond and Jost were tried in September
-   2026 and dropped: the light italic was harder to read). The variable names
-   are historical; the font-cormorant and font-jost classes use them. */
+/* Headings are Gelasio (Georgia's shapes, self-hosted) and body copy is
+   Figtree, both set up in app/layout.tsx. Cormorant Garamond and Jost (light
+   italic, harder to read) and then Newsreader were tried and dropped. The
+   variable names are historical; the font-cormorant and font-jost classes
+   use them. */
 
 @media (prefers-reduced-motion: reduce) {
   html {

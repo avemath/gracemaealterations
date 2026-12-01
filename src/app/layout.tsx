@@ -22,23 +22,27 @@ import { BUILT_IN_GUIDES } from "@/lib/builtInGuides";
 import { getText } from "@/lib/text";
 import { pickText } from "@/lib/cta";
 
-// Self-hosted, so nothing is fetched from Google and the text doesn't jump
-// when the fonts arrive (Next sizes the fallback to match). Newsreader is an
-// editorial serif cut for reading at every size, so it stays sturdy where the
-// light Cormorant italic did not; Figtree is a warm, open sans for the body.
-// The CSS variable names are historical: every font-cormorant and font-jost
-// class on the site picks these up.
-const display = localFont({
+// Self-hosted, so nothing is fetched from Google. Gelasio is drawn to
+// Georgia's shapes and widths (Georgia was the site's heading font until
+// September 2026), so it reads the same on every phone and computer, and
+// Georgia itself is a near-exact stand-in while it loads. Figtree is a warm,
+// open sans for the body. Newsreader, and before it Cormorant Garamond and
+// Jost, were tried and dropped. The constants' names become the font family
+// names (tests/brand.spec.ts checks them). The CSS variable names are
+// historical: every font-cormorant and font-jost class on the site picks
+// these up.
+const gelasio = localFont({
   src: [
-    { path: "../fonts/newsreader-latin-wght-normal.woff2", style: "normal", weight: "200 800" },
-    { path: "../fonts/newsreader-latin-wght-italic.woff2", style: "italic", weight: "200 800" },
+    { path: "../fonts/gelasio-latin-wght-normal.woff2", style: "normal", weight: "400 700" },
+    { path: "../fonts/gelasio-latin-wght-italic.woff2", style: "italic", weight: "400 700" },
   ],
   variable: "--font-cormorant",
   display: "swap",
   fallback: ["Georgia", "Times New Roman", "serif"],
-  adjustFontFallback: "Times New Roman",
+  // Gelasio shares Georgia's metrics, so no size-adjusted fallback is needed.
+  adjustFontFallback: false,
 });
-const body = localFont({
+const figtree = localFont({
   src: [
     { path: "../fonts/figtree-latin-wght-normal.woff2", style: "normal", weight: "300 900" },
     { path: "../fonts/figtree-latin-wght-italic.woff2", style: "italic", weight: "300 900" },
@@ -195,7 +199,7 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${gelasio.variable} ${figtree.variable}`}>
       <head>
         {/* Every hero and portfolio image comes from here; opening the
             connection early saves a round trip on the LCP image. */}

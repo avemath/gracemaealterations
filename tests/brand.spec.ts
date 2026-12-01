@@ -1,11 +1,11 @@
 import { test, expect } from "@playwright/test";
 
 /**
- * Type: Newsreader headings and Figtree body copy, self-hosted with the site
- * (Cormorant Garamond and Jost were tried and dropped as harder to read).
- * Nothing is fetched from a font service.
+ * Type: Gelasio headings (Georgia's shapes) and Figtree body copy,
+ * self-hosted with the site. Cormorant Garamond, Jost and Newsreader were
+ * tried and dropped. Nothing is fetched from a font service.
  */
-test("headings use Newsreader and body copy Figtree, both served by the site itself", async ({ page }, testInfo) => {
+test("headings use Gelasio and body copy Figtree, both served by the site itself", async ({ page }, testInfo) => {
   const fontFiles: string[] = [];
   page.on("request", (r) => {
     if (/\.(woff2?|ttf|otf)(\?|$)/.test(r.url())) fontFiles.push(r.url());
@@ -13,14 +13,20 @@ test("headings use Newsreader and body copy Figtree, both served by the site its
   await page.goto("/", { waitUntil: "networkidle" });
   const fonts = await page.evaluate(async () => {
     await document.fonts.ready;
-    return {
-      h1: getComputedStyle(document.querySelector("h1")!).fontFamily,
-      body: getComputedStyle(document.body).fontFamily,
-    };
+    const loaded = (family: string) =>
+      [...document.fonts].some((face) => face.family.replace(/['"]/g, "") === family && face.status === "loaded");
+    const h1 = getComputedStyle(document.querySelector("h1")!).fontFamily;
+    const body = getComputedStyle(document.body).fontFamily;
+    const first = (stack: string) => stack.split(",")[0].trim().replace(/['"]/g, "");
+    return { h1, body, h1Loaded: loaded(first(h1)), bodyLoaded: loaded(first(body)) };
   });
-  // next/font names the families after the variables in app/layout.tsx.
-  expect(fonts.h1).toMatch(/display/);
-  expect(fonts.body).toMatch(/body/);
+  // next/font names each family after its constant in app/layout.tsx.
+  expect(fonts.h1).toMatch(/gelasio/i);
+  expect(fonts.h1).toMatch(/Georgia/);
+  expect(fonts.body).toMatch(/figtree/i);
+  expect(fonts.h1Loaded).toBe(true);
+  expect(fonts.bodyLoaded).toBe(true);
+  expect(fontFiles.length).toBeGreaterThan(0);
   const origin = new URL(testInfo.project.use.baseURL ?? "http://127.0.0.1:3000").origin;
   for (const file of fontFiles) expect(new URL(file).origin).toBe(origin);
 });

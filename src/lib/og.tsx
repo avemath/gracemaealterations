@@ -50,8 +50,8 @@ export async function ogCard({
     // Fall back to the flat ivory card
   }
 
-  // Gelasio stands in for Georgia (the site's headings) and Source Sans for
-  // its plain sans body; the card can't use the visitor's system fonts.
+  // Gelasio is the site's heading font, and Source Sans stands in for its
+  // plain sans body; the card can't use the visitor's system fonts.
   const [serif, sans] = await Promise.all([
     loadFont("Gelasio:ital,wght@1,400"),
     loadFont("Source+Sans+3:wght@400"),
@@ -67,7 +67,7 @@ export async function ogCard({
   }
 
   // Long headlines need to step down a size to stay on two or three lines.
-  // Gelasio (a close cousin of the site's Georgia) runs wide.
+  // Gelasio (the site's heading font, Georgia's widths) runs wide.
   const fontSize = headline.length > 40 ? 50 : headline.length > 26 ? 58 : headline.length > 16 ? 76 : 96;
 
   const card = new ImageResponse(

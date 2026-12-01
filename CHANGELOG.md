@@ -2,6 +2,11 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+## Gelasio headings, December 2026
+
+- `change: headings are Gelasio`: Newsreader read as slightly off for the atelier, so headings now use Gelasio, drawn to Georgia's shapes and widths (Georgia was the heading font until September). It looks the same on every phone and computer, unlike Georgia itself, and Georgia is a near-exact stand-in while it loads. Body copy stays Figtree. Both are self-hosted from `src/fonts`; nothing is fetched from a font service. Chosen from ten pairings tried on the live pages.
+- `test: brand.spec.ts` checks the heading and body faces by name and that both actually load from the site.
+
 ## Smoother tools, December 2026
 
 - `feat: write the gold box yourself`: Site Settings opens on a new first tab, "What you're taking on", with "The gold box on the home page" (any wording, shown exactly as written, and also in the banner at the top of the contact page) and "Hide the gold box". Leave it empty and the box is written from the switches as before. Site Settings' other fields are sorted into tabs (Business details, Home page extras, Search & sharing) with plainer names, and Start here explains the gold box and taking a break.
