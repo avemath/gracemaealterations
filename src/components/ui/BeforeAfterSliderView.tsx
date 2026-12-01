@@ -155,6 +155,7 @@ export default function BeforeAfterSliderView({
               src={afterSrc}
               loader={sanityLoader}
               alt={afterImage?.alt ?? text.sliderAfterAlt}
+              data-sanity={afterImage?._edit}
               fill
               className="object-cover"
               sizes={SLIDER_SIZES}
@@ -183,6 +184,7 @@ export default function BeforeAfterSliderView({
               src={beforeSrc}
               loader={sanityLoader}
               alt={beforeImage?.alt ?? text.sliderBeforeAlt}
+              data-sanity={beforeImage?._edit}
               fill
               className="object-cover"
               sizes={SLIDER_SIZES}

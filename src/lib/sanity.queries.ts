@@ -1,5 +1,6 @@
 import { sanityClient, getPreviewClient } from "./sanity.client";
 import { stripDraft, stripDraftBlocks } from "./draft";
+import { withEditAttributes, withoutEditInfo } from "./editAttributes";
 import {
   SITE,
   TRUST_STATS,
@@ -33,6 +34,11 @@ export interface SanityImage {
   alt?: string;
   hotspot?: { x: number; y: number };
   crop?: { top: number; bottom: number; left: number; right: number };
+  /**
+   * Click-to-edit: the data-sanity value that opens this photo's field in the
+   * Studio. Only there while "Edit on the page" is on (see editAttributes.ts).
+   */
+  _edit?: string;
 }
 
 export interface SanitySiteSettings {
@@ -233,7 +239,7 @@ async function safeFetch<T>(query: string, params: Record<string, unknown> = {})
   // Editing in the Studio's "Edit on the page": drafts, uncached, clickable.
   if (await inDraftMode()) {
     const preview = getPreviewClient();
-    if (preview) return (await preview.fetch<T>(query, params, { cache: "no-store" })) ?? null;
+    if (preview) return withEditAttributes((await preview.fetch<T>(query, params, { cache: "no-store" })) ?? null);
   }
   const client = sanityClient;
   if (!client) return null;
@@ -243,7 +249,7 @@ async function safeFetch<T>(query: string, params: Record<string, unknown> = {})
     try {
       const result = await client.fetch<T>(query, params, { next: { revalidate: 60 } });
       if (result === undefined) throw new Error("Sanity returned no result");
-      return result;
+      return withoutEditInfo(result);
     } catch (error) {
       lastError = error;
       if (attempt < 2) await new Promise((r) => setTimeout(r, delay * (attempt + 1)));
@@ -271,15 +277,35 @@ export async function fetchSingleton<T>(id: string): Promise<T | null> {
   return safeFetch<T>(`*[_id == "${id}"][0]`);
 }
 
+/**
+ * An image field's projection, plus `_edit`: the document it lives in (its
+ * _id and _type) and the field's path there, so "Edit on the page" can open
+ * that field when the photo is clicked. Arrays of images are addressed by
+ * each photo's _key. `lqip: false` leaves out the blur placeholder.
+ */
+function image(field: string, { array = false, lqip = true } = {}): string {
+  const asset = `asset->{ _id, url, metadata { dimensions${lqip ? ", lqip" : ""} } }, alt, hotspot, crop`;
+  const path = array ? `"${field}[_key==\\"" + _key + "\\"]"` : `"${field}"`;
+  return `${field}${array ? "[]" : ""}{ ${asset}, "_edit": { "id": ^._id, "type": ^._type, "path": ${path} } }`;
+}
+
 // ── QUERIES ───────────────────────────────────────────────────
 
 export async function getSiteSettings(): Promise<SanitySiteSettings | null> {
-  return safeFetch(`*[_type == "siteSettings"][0]`);
+  // Everything, plus each Instagram photo's place in the document for
+  // click-to-edit (see image() above).
+  return safeFetch(`*[_type == "siteSettings"][0]{
+    ...,
+    instagramPosts[]{
+      ...,
+      image{ ..., "_edit": { "id": ^.^._id, "type": ^.^._type, "path": "instagramPosts[_key==\\"" + ^._key + "\\"].image" } }
+    }
+  }`);
 }
 
 export async function getHomePage(): Promise<SanityHomePage | null> {
   return safeFetch(`*[_type == "homePage"][0]{
-    heroImage{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
+    ${image("heroImage")},
     trustStats,
     heroSectionLabel, heroCredentialText,
     servicesLabel, servicesHeading,
@@ -294,23 +320,23 @@ export async function getHomePage(): Promise<SanityHomePage | null> {
 
 export async function getAboutPage(): Promise<SanityAboutPage | null> {
   return safeFetch(`*[_type == "aboutPage"][0]{
-    heroImage{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
-    secondaryImage{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
-    portraitImage{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
+    ${image("heroImage")},
+    ${image("secondaryImage")},
+    ${image("portraitImage")},
     heroLabel, storyLabel, storyHeading,
     paragraph1, paragraph2, paragraph3, pullQuote,
     valuesLabel, valuesHeading,
     independenceLabel, independenceHeading, independenceQuote,
     ctaHeadline, ctaSubhead, ctaButton,
     fittingLabel, fittingHeading, fittingText,
-    fittingPhotos[]{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
+    ${image("fittingPhotos", { array: true })},
     fittingDetails[]{ label, text }
   }`);
 }
 
 export async function getServicesPage(): Promise<SanityServicesPage | null> {
   return safeFetch(`*[_type == "servicesPage"][0]{
-    heroImage{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
+    ${image("heroImage")},
     heroLabel, heroHeading,
     pricingLabel, pricingHeading,
     pricingCards[]{ title, body },
@@ -320,7 +346,7 @@ export async function getServicesPage(): Promise<SanityServicesPage | null> {
 
 export async function getContactPage(): Promise<SanityContactPage | null> {
   return safeFetch(`*[_type == "contactPage"][0]{
-    image{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
+    ${image("image")},
     heroLabel, heroHeading,
     waitlistBannerBold, waitlistBannerText,
     successHeading, successMessage, waitlistSuccessMessage
@@ -332,8 +358,8 @@ export async function getPortfolioPage(): Promise<SanityPortfolioPage | null> {
     heroLabel, heroHeading, heroSubtext,
     featuredSectionLabel, featuredHeading, featuredBody,
     featuredLabel, featuredDescription,
-    beforeImage{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
-    afterImage{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
+    ${image("beforeImage")},
+    ${image("afterImage")},
     ctaHeadline, ctaSubhead, ctaButton
   }`);
 }
@@ -344,7 +370,7 @@ export async function getServices(): Promise<SanityService[] | null> {
     shortDescription, description, services,
     priceRange, priceNote, freeConsult,
     typicalTimeline, worksWith,
-    cardImage{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
+    ${image("cardImage")},
     "guides": select(
       count(guides) > 0 => (guides[]->)[published == true && defined(slug.current)]{ title, "slug": slug.current },
       null
@@ -362,7 +388,7 @@ export async function getTestimonials(): Promise<SanityTestimonial[] | null> {
 // portfolio page's HTML.
 export async function getPortfolioItems(): Promise<SanityPortfolioItem[] | null> {
   return safeFetch(`*[_type == "portfolioItem"] | order(order asc) {
-    _id, image{ asset->{ _id, url, metadata { dimensions } }, alt, hotspot, crop },
+    _id, ${image("image", { lqip: false })},
     label, caption, featured, type, order,
     "slug": select(caseStudy == true => slug.current, null)
   }`);
@@ -422,7 +448,7 @@ export interface SanityLandingPage {
 
 const GUIDE_FIELDS = `
   _id, _createdAt, _updatedAt, title, "slug": slug.current, summary,
-  heroImage{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
+  ${image("heroImage")},
   body,
   timelineSteps[]{ weeksOut, title, detail },
   seo
@@ -459,7 +485,7 @@ export async function getGuide(slug: string): Promise<SanityGuide | null> {
 export async function getPublishedBustleStyles(): Promise<SanityBustleStyle[] | null> {
   return safeFetch<SanityBustleStyle[]>(`*[_type == "bustleStyle" && published == true] | order(order asc) {
     _id, name, "slug": slug.current,
-    image{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
+    ${image("image")},
     alsoCalled, typicalPoints, bestFor, fabricNotes
   }`).then((styles) =>
     styles
@@ -523,10 +549,10 @@ export interface SanityCaseStudy extends SanityPortfolioItem {
 const CASE_STUDY_FIELDS = `
   _id, _updatedAt, label, caption, type, order, "slug": slug.current,
   designer, silhouette, alterations, fittings, weeks, venue,
-  image{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
-  beforeImage{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
-  afterImage{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
-  gallery[]{ asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop },
+  ${image("image")},
+  ${image("beforeImage")},
+  ${image("afterImage")},
+  ${image("gallery", { array: true })},
   testimonial->{ _id, quote, name, occasion, dressDesigner, alterations, venue, month, source }
 `;
 
@@ -780,8 +806,6 @@ export interface SanityCareCard {
   bustleVideo?: { url?: string; mimeType?: string } | null;
 }
 
-const IMAGE_FIELDS = `asset->{ _id, url, metadata { dimensions, lqip } }, alt, hotspot, crop`;
-
 /**
  * Published, live cards only. The code is the only way in. A malformed code is
  * a card that doesn't exist (404); a failed read throws (see safeFetch).
@@ -792,8 +816,8 @@ export async function getCareCard(code: string): Promise<SanityCareCard | null> 
       `*[_type == "careCard" && code == $code && active != false && !(_id in path("drafts.**"))][0]{
         code, garment, fabric, workDone, clientFirstName, completedOn,
         careNotes[]{ heading, body },
-        beforeImage{ ${IMAGE_FIELDS} },
-        afterImage{ ${IMAGE_FIELDS} },
+        ${image("beforeImage")},
+        ${image("afterImage")},
         bustleStyle, bustleTrain, bustlePoints, bustleSteps,
         "bustleVideo": bustleVideo.asset->{ url, mimeType }
       }`,
