@@ -42,6 +42,8 @@ export default async function HomePage() {
           limitedNote: site.limitedNote,
           statusMessage: site.statusMessage,
           statusHidden: site.statusHidden,
+          googleBusinessUrl: site.googleBusinessUrl ?? "",
+          googleReviewUrl: site.googleReviewUrl ?? "",
         },
         heroImage: home.heroImage,
         trustStats: home.trustStats,

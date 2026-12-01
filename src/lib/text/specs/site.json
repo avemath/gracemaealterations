@@ -416,6 +416,18 @@
       "title": "Read aloud: the dots under the reviews",
       "default": "Show testimonial {number} of {total}"
     },
+    "reviewsReadOnGoogle": {
+      "group": "home",
+      "title": "Testimonials: link to read reviews on Google",
+      "description": "Under the testimonials on the home page. Shown once a Google Business Profile link is set in Site Settings.",
+      "default": "Read reviews on Google"
+    },
+    "reviewsLeave": {
+      "group": "home",
+      "title": "Testimonials: link to leave a review",
+      "description": "Under the testimonials on the home page. Shown once a Google review link is set in Site Settings.",
+      "default": "Leave a review"
+    },
     "instaHeading": {
       "group": "home",
       "title": "Instagram row: heading",

@@ -78,8 +78,10 @@ In rough order of how much they help.
 
 This is what puts you on Google Maps and in "seamstress near me" searches, and it is where reviews live. Go to **business.google.com**, choose a service-area business (so your home address is never shown), set the area to Pittsburgh, and verify it. Then, in Studio, at **Content, then Site Settings**:
 
-- **Google Business Profile link**: on your profile, Share, then Copy link.
-- **Google review link**: on your profile, Ask for reviews, then copy the link. The "Leave a Google review" link appears in the footer as soon as this is filled in.
+- **Google Business Profile link**: on your profile, Share, then Copy link. A "Read reviews on Google" link appears under the testimonials on the home page as soon as this is filled in.
+- **Google review link**: on your profile, Ask for reviews, then copy the link. A "Leave a review" link appears under the testimonials, and "Leave a Google review" in the footer, as soon as this is filled in.
+
+You can change the words of both links in **Site-wide words**, under the home page group.
 
 ### 2. Read the policies and confirm them
 
