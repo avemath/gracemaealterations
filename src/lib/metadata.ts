@@ -1,3 +1,4 @@
+import { stegaClean } from "@sanity/client/stega";
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://gracemaealterations.com";
@@ -41,7 +42,9 @@ const BRAND_TAIL = /\s*\|\s*(?:Grace Mae(?: Alterations)?|Pittsburgh(?:,\s*PA)?)
  * of those endings is trimmed and the one ending put back.
  */
 export function brandTitle(title: string): string {
-  let t = title.trim();
+  // stegaClean: in the Studio's "Edit on the page", Sanity text carries
+  // invisible edit links, which would stop the ending from matching.
+  let t = stegaClean(title).trim();
   while (BRAND_TAIL.test(t)) t = t.replace(BRAND_TAIL, "");
   return `${t} | Grace Mae`;
 }
@@ -50,8 +53,11 @@ export function brandTitle(title: string): string {
  * Per-page metadata with a self canonical. Share images come from each
  * route's own opengraph-image file; routes without one pass FALLBACK_OG_IMAGE.
  */
-export function pageMetadata({ title: rawTitle, description, path, image }: PageMeta): Metadata {
+export function pageMetadata({ title: rawTitle, description: rawDescription, path, image }: PageMeta): Metadata {
+  // Titles and meta tags leave the page, so never with "Edit on the page"'s
+  // invisible edit links in them.
   const title = brandTitle(rawTitle);
+  const description = stegaClean(rawDescription);
   const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
   return {
     title: { absolute: title },
@@ -113,12 +119,14 @@ export const PAGE_META: Record<string, PageMeta> = {
  * a title containing "</script>" can't end the tag and run as page script.
  */
 export function jsonLdHtml(data: unknown): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
+  // Structured data is read by search engines, never edited on the page, so
+  // "Edit on the page"'s invisible edit links come out first.
+  return JSON.stringify(stegaClean(data)).replace(/</g, "\\u003c");
 }
 
 /** Shortens text for a meta description at a word boundary, never mid-word. */
 export function shortDescription(text: string | undefined, max = 155): string {
-  const t = (text ?? "").replace(/\s+/g, " ").trim();
+  const t = stegaClean(text ?? "").replace(/\s+/g, " ").trim();
   if (t.length <= max) return t;
   const cut = t.slice(0, max - 1);
   const sentence = cut.lastIndexOf(". ");

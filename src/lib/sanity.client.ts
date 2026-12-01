@@ -1,4 +1,4 @@
-import { createClient, type SanityClient } from "@sanity/client";
+import { createClient, type SanityClient, type StegaConfig } from "@sanity/client";
 
 const VALID_ID = /^[a-z0-9-]+$/;
 
@@ -77,14 +77,20 @@ export function getPreviewClient(): SanityClient | null {
     stega: {
       enabled: true,
       studioUrl: "/studio",
-      filter: (props) => {
-        const end = props.sourcePath.at(-1);
-        if (typeof end === "string" && NOT_EDIT_LINKED.has(end)) return false;
-        if (props.sourcePath.some((part) => typeof part === "string" && NOT_EDIT_LINKED.has(part))) return false;
-        return props.filterDefault(props);
-      },
+      filter: stegaFilter,
     },
   });
+}
+
+/**
+ * Which Sanity strings get click-to-edit's invisible edit links: none under a
+ * field in NOT_EDIT_LINKED, anywhere in its path, and otherwise whatever
+ * Sanity leaves out by default (ids, slugs, URLs, dates). Exported for
+ * unit/stega-filter.test.mts.
+ */
+export function stegaFilter(props: Parameters<NonNullable<StegaConfig["filter"]>>[0]): boolean {
+  if (props.sourcePath.some((part) => typeof part === "string" && NOT_EDIT_LINKED.has(part))) return false;
+  return props.filterDefault(props);
 }
 
 /** Unit tests only: swap in a mocked client (null for "no project configured"). */

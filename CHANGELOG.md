@@ -2,6 +2,14 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+## Edit on the page safety check, December 2026
+
+- `fix: page titles in Edit on the page`: draft mode puts invisible edit links (stega) in every Sanity string, and the title tidy-up could no longer see the "| Grace Mae" ending, so previews showed titles like "Wedding Dress Alteration Guides | Grace Mae | Pittsburgh | Grace Mae". Titles, descriptions, Open Graph and Twitter tags and all structured data are now cleaned with `stegaClean` (`brandTitle`, `pageMetadata`, `shortDescription`, `jsonLdHtml`, the root layout and care pages).
+- `fix: emails sent while previewing`: the contact form and photo check read Studio wording on the server, and with the draft cookie that wording carried the edit links into the client's and Grace's emails. Both routes clean it now.
+- Checked every page in draft mode against normal mode with real Sanity: visible text, links, ids, form values, the gold box and waitlist buttons, the bridal party waitlist, testimonial sources, portfolio filters, service anchors and the at-a-glance strip, the bustle and hem explorers, the fitting dates calculator (four dates), the fitting bag and the contact form branches and dropdowns all match. Care pages have no live cards to compare; their compared fields (code, bustle style and train) were already excluded.
+- `test: unit/stega-filter.test.mts` checks the filter keeps edit links off every compared field (on its own, in lists and nested), leaves the rest to Sanity's defaults, and that titles, meta tags and JSON-LD come out clean.
+- `content`: Custom & Repairs no longer lists "Bridesmaid dress alterations" or "Mother-of-the-bride and special occasion alterations" (changed in Sanity), now that bridal party work is on the waitlist.
+
 ## Google review links, December 2026
 
 - `feat: "Read reviews on Google" and "Leave a review"` under the testimonials on the home page. The first opens the Google Business Profile link in Site Settings, the second the Google review link; each appears only once its link is filled in, so nothing shows today. Both wordings are in Site-wide words (home page group).

@@ -1,3 +1,4 @@
+import { stegaClean } from "@sanity/client/stega";
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { PHOTO_CHECK_SCHEMA, sanitizePhotoCheck } from "@/lib/photoCheck";
@@ -98,7 +99,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Not allowed." }, { status: 403 });
   }
   // What the customer reads when something goes wrong (Studio: Contact form & emails).
-  const t = await getText("forms").catch(() => textDefaults("forms"));
+  // Never with "Edit on the page"'s invisible edit links (draft mode).
+  const t = await getText("forms").then(stegaClean, () => textDefaults("forms"));
   const ip =
     req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? req.headers.get("x-real-ip") ?? "unknown";
   if (rateLimited(ip)) {
