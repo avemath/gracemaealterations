@@ -134,6 +134,7 @@ export const siteSettings = defineType({
       options: {
         list: [
           { title: "Bridal", value: "bridal" },
+          { title: "Bridal party", value: "party" },
           { title: "Everyday Tailoring", value: "tailoring" },
           { title: "Custom & Repairs", value: "custom" },
         ],

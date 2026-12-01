@@ -23,7 +23,7 @@ import { fileURLToPath } from "url";
 
 // ── Config ────────────────────────────────────────────────────────────────────
 const BRIDAL_REOPENS = "early 2027";
-const WAITLIST_SERVICES = ["bridal"];
+const WAITLIST_SERVICES = ["bridal", "party"];
 const LEAVE_NOTE_PUBLIC = true; // mention the new baby in the hero pill
 const REOPEN_YEAR = (BRIDAL_REOPENS.match(/\b(\d{4})\b/) ?? [])[1] ?? BRIDAL_REOPENS;
 
@@ -95,6 +95,9 @@ const LIMITED = {
 const OPEN = {
   limitedMode: false,
   waitlistServices: [],
+  // The gold box's own words describe the break, so they go too and the box
+  // writes itself from the switches again. --limited leaves Grace's words be.
+  statusMessage: "",
   reopensLabel: "",
   bookingNote: "Now scheduling consultations",
   limitedNote: "",

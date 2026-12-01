@@ -12,15 +12,17 @@ interface Props {
   /** Limited availability: some services are waitlisted, the rest book normally. */
   limitedMode?: boolean;
   reopensLabel?: string;
+  /** Bridal party is on the waitlist too (Site Settings). */
+  partyWaitlisted?: boolean;
   /** The Studio's button words. */
   text?: CtaText;
 }
 
-export default function StickyDesktopCTA({ limitedMode = false, reopensLabel = "", text }: Props) {
+export default function StickyDesktopCTA({ limitedMode = false, reopensLabel = "", partyWaitlisted = false, text }: Props) {
   const [visible, setVisible] = useState(false);
   const pathname = usePathname();
   // One button, matched to the page: two stacked ones sat on top of the text.
-  const { main } = pageCtas(pathname, { limitedMode, reopensLabel }, text);
+  const { main } = pageCtas(pathname, { limitedMode, reopensLabel, partyWaitlisted }, text);
   const excluded = EXCLUDED.includes(pathname) || pathname.startsWith("/studio") || pathname.startsWith("/care");
 
   useEffect(() => {

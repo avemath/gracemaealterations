@@ -2,6 +2,15 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+## One availability message, December 2026
+
+- `content: the gold box says what Grace is taking on`: Site Settings' "The gold box on the home page" now reads "I'm home with our new baby, so for now I'm taking everyday tailoring and small repairs only. Bridal fittings reopen in early 2027, and the waitlist is open now." It fills the home gold box and the contact page banner, replacing the two lanes ("Tailoring & repairs: booking now") that promised more than small repairs.
+- `feat: bridal party can be waitlisted`: "Bridal party" is a new choice under Services on waitlist, and it is ticked. While it is, the services page's bridal party block says party alterations reopen with bridal and its button joins the waitlist, the contact form's bridal party choice and heading say waitlist and the request is sent as one, the bridal party page's sticky button is the waitlist, and Grace's email labels it "(waitlist)". Five new wordings in the Studio (Site-wide words and Contact form & emails) are used only then. Before, the services page said bridal party work was "Open now".
+- `fix: availability scripts`: `availability:limited` waitlists bridal party as well, and `availability:open` empties the gold box so it no longer talks about the break once everything reopens.
+- Checked against the gold box: footer line, sticky buttons, the end-of-page banner, services notes and the FAQ answers already agree, so they are unchanged.
+- `chore: tsconfig skips archive/`: the local, git-ignored archive folder broke `next build` with a type error from its old copy of the code.
+- `test: availability.spec.ts` checks the gold box and contact banner match Site Settings, nothing says "booking now" or that bridal party is open, the party block, form, request and sticky button all go to the waitlist, and tailoring stays open. The fixtures carry the new settings.
+
 ## Click a photo to change it, December 2026
 
 - `feat: photos are clickable in Edit on the page`: hovering any Sanity photo there outlines it, and clicking opens its image field (portfolio photos, every page's hero and portraits, service cards, "Where fittings happen", guides, case studies, the before and after slider and the Instagram row). Each image query now returns the image's document `_id` and `_type` and its field path (photos in a list by `_key`), and `src/lib/editAttributes.ts` turns that into a `data-sanity` attribute (next-sanity's `createDataAttribute`) only in draft mode. Everyone else gets the data stripped before it reaches the page, so visitors' pages are unchanged.

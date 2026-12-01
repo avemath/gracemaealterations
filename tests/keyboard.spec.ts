@@ -127,7 +127,7 @@ test.describe("keyboard", () => {
     await expect(page.getByLabel("Wedding date")).toBeVisible();
     await expect(page.getByLabel(/Dress designer/)).toBeVisible();
 
-    const party = page.getByRole("button", { name: /Bridal party or special occasion/ });
+    const party = page.getByRole("button", { name: /Bridal party/ });
     await party.focus();
     await page.keyboard.press("Enter");
     await expect(page.getByLabel("Event date")).toBeVisible();

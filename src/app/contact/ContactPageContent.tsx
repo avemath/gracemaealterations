@@ -281,7 +281,10 @@ export default function ContactPageContent({
   }, []);
 
   const siteWideWaitlist = !site.isAcceptingClients;
-  const branchWaitlisted = branch === "bridal" && limitedMode && waitlistServices.includes("bridal");
+  const bridalWaitlisted = branch === "bridal" && limitedMode && waitlistServices.includes("bridal");
+  // Bridal party can go on the waitlist on its own (Site Settings).
+  const partyWaitlisted = limitedMode && waitlistServices.includes("party");
+  const branchWaitlisted = bridalWaitlisted || (branch === "party" && partyWaitlisted);
   const isWaitlist = siteWideWaitlist || branchWaitlisted;
 
   // An honest read on the wedding date as soon as it's entered, the same one
@@ -289,7 +292,7 @@ export default function ContactPageContent({
   // weeks away, is still welcome: the button just asks rather than joins.
   const weddingDate = branch === "bridal" ? parseDateInput(formData.eventDate) : null;
   const fit = weddingDate
-    ? dateFit(weddingDate, { limitedMode, bridalWaitlisted: branchWaitlisted, reopensLabel })
+    ? dateFit(weddingDate, { limitedMode, bridalWaitlisted, reopensLabel })
     : null;
   const askAboutDate = fit?.kind === "rush" || fit?.kind === "beforeReopen";
 
@@ -300,14 +303,20 @@ export default function ContactPageContent({
       title: limitedMode ? fill(t.cardBridalWaitlistTitle, { reopens: reopensLabel }) : t.cardBridalTitle,
       blurb: limitedMode ? t.cardBridalWaitlistBlurb : t.cardBridalBlurb,
     },
-    { id: "party", title: t.cardPartyTitle, blurb: t.cardPartyBlurb },
+    {
+      id: "party",
+      title: partyWaitlisted ? fill(t.cardPartyWaitlistTitle, { reopens: reopensLabel }) : t.cardPartyTitle,
+      blurb: partyWaitlisted ? t.cardPartyWaitlistBlurb : t.cardPartyBlurb,
+    },
   ];
 
   // One answer per line in the Studio; what the client picks is what Grace reads.
   const referrals = t.referralOptions.split("\n").map((o) => o.trim()).filter(Boolean);
 
-  const heading = branchWaitlisted
+  const heading = bridalWaitlisted
     ? t.formHeadingBridalWaitlist
+    : branchWaitlisted
+    ? t.formHeadingPartyWaitlist
     : siteWideWaitlist
     ? t.formHeadingWaitlist
     : t.formHeading;
@@ -626,7 +635,7 @@ export default function ContactPageContent({
                                     aria-live="polite"
                                     data-testid="date-note"
                                   >
-                                    {fit ? statusText(fit, branchWaitlisted, reopensLabel, dateMessages) : ""}
+                                    {fit ? statusText(fit, bridalWaitlisted, reopensLabel, dateMessages) : ""}
                                   </p>
                                 </div>
                                 <Field

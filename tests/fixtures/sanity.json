@@ -7717,9 +7717,9 @@
  {
   "_createdAt": "2026-04-11T16:17:33Z",
   "_id": "siteSettings",
-  "_rev": "lrnkDp4ie9maK4iN1Jb428",
+  "_rev": "XqmiuXkrGx8Gbxdb6ysXG2",
   "_type": "siteSettings",
-  "_updatedAt": "2026-09-28T16:28:04Z",
+  "_updatedAt": "2026-12-01T22:06:44Z",
   "availability": "Bridal waitlist open for early 2027",
   "bookingNote": "Home with our new baby and taking on smaller projects. Bridal reopens early 2027.",
   "businessName": "Grace Mae Alterations",
@@ -7735,6 +7735,7 @@
   "phone": "",
   "reopensLabel": "early 2027",
   "responseTime": "I read every message myself and reply as soon as I can.",
+  "statusMessage": "I'm home with our new baby, so for now I'm taking everyday tailoring and small repairs only. Bridal fittings reopen in early 2027, and the waitlist is open now.",
   "subTagline": "Every stitch tailored to you, and only you.",
   "tagline": "Sewn with precision.",
   "trustItems": [
@@ -7744,7 +7745,8 @@
    "Itemized quotes, always"
   ],
   "waitlistServices": [
-   "bridal"
+   "bridal",
+   "party"
   ]
  },
  {

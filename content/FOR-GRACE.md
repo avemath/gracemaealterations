@@ -23,6 +23,10 @@ You never have to know which document something lives in again. The old way (the
 
 **Site Settings** opens on **What you're taking on**. The first box, **The gold box on the home page**, is the box under the home page heading. Write it exactly as you want it read, for example "Home with my new baby for now. Taking small tailoring jobs; bridal reopens spring 2027." The same words appear at the top of the contact page. Leave it empty and the site writes it for you from the switches below it, or turn on **Hide the gold box** to show nothing.
 
+This is the one place to say what you're taking on. Right now it reads "I'm home with our new baby, so for now I'm taking everyday tailoring and small repairs only. Bridal fittings reopen in early 2027, and the waitlist is open now." Change it here and both the home page and the contact page follow.
+
+**Bridal party work has its own place on the waitlist.** Under **Services on waitlist**, **Bridal party** is ticked along with Bridal, so bridesmaid and mother-of-the-bride requests join the waitlist too: the services page, the contact form, the bridal party page and the confirmation email all say so. Untick it when you're ready to take bridal parties again, even before bridal itself.
+
 To take a break from everything, turn off **Taking new clients at all?** and say so in the gold box. Every form then becomes a waitlist.
 
 ---
@@ -138,13 +142,13 @@ Anyone with the card can open that page, but nobody can find it any other way, a
 
 When you are ready to take bridal again, you have two choices.
 
-**The simple one, in Studio:** go to **Site Settings**, first tab (**What you're taking on**), and turn **Some services on a waitlist** off. Clear the **Services on waitlist** list, and update **The gold box on the home page**. Then tidy these lines, which may still mention the waitlist:
+**The simple one, in Studio:** go to **Site Settings**, first tab (**What you're taking on**), and turn **Some services on a waitlist** off. Clear the **Services on waitlist** list (Bridal and Bridal party), and update or empty **The gold box on the home page**. Then tidy these lines, which may still mention the waitlist:
 
 - Gold box wording when everything is open
 - Longer availability note
 - Availability line on the contact page (on the Business details tab)
 
-**The faster one:** ask me to run `npm run availability:open` from the site folder. That flips the switch and rewrites all three lines back to normal wording in one go, including the two frequently asked questions about bridal reopening. Running `npm run availability:limited` puts it back the way it is now.
+**The faster one:** ask me to run `npm run availability:open` from the site folder. That flips the switch, empties the gold box so it writes itself again, and rewrites all three lines back to normal wording in one go, including the two frequently asked questions about bridal reopening. Running `npm run availability:limited` puts it back the way it is now.
 
 Either way the buttons across the site change by themselves. You do not have to hunt for them.
 

@@ -274,7 +274,8 @@ export async function POST(req: NextRequest) {
     : [];
 
   const baseLabel = SERVICE_LABELS[serviceType] ?? "Not specified";
-  const serviceLabel = isWaitlist && serviceType === "bridal" ? `${baseLabel} (waitlist)` : baseLabel;
+  const serviceLabel =
+    isWaitlist && (serviceType === "bridal" || serviceType === "party") ? `${baseLabel} (waitlist)` : baseLabel;
 
   // ── Email to Grace ────────────────────────────────────────
 

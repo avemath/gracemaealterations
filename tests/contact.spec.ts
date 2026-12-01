@@ -136,7 +136,7 @@ test.describe("contact form", () => {
 
   test("bridal party branch sends the garment count", async ({ page }) => {
     const payload = await captureSubmit(page);
-    await openBranch(page, /Bridal party or special occasion/);
+    await openBranch(page, /Bridal party/);
 
     await page.getByLabel("Full name").fill("Mae Party");
     await page.getByLabel("Email address").fill("mae@example.com");
