@@ -208,6 +208,8 @@ interface Availability {
   waitlistServices: string[];
   reopensLabel: string;
   limitedNote: string;
+  /** Grace's own words from the Studio's gold box, shown in the banner too. */
+  statusMessage?: string;
 }
 
 interface Props {
@@ -246,7 +248,7 @@ export default function ContactPageContent({
   dateMessages,
   formText: t,
 }: Props) {
-  const { limitedMode, waitlistServices, reopensLabel, limitedNote } = availability;
+  const { limitedMode, waitlistServices, reopensLabel, limitedNote, statusMessage = "" } = availability;
 
   const [branch, setBranch] = useState<Branch | null>(null);
   const [formData, setFormData] = useState<FormData>(INITIAL_FORM);
@@ -469,10 +471,10 @@ export default function ContactPageContent({
       </section>
 
       {/* ── AVAILABILITY BANNER ────────────────────────────────── */}
-      {(limitedMode || siteWideWaitlist) && (
+      {(statusMessage || limitedMode || siteWideWaitlist) && (
         <div className="bg-gold/10 border-y border-gold/25 px-6 py-5" role="status">
           <p className="max-w-3xl mx-auto font-jost text-sm text-charcoal/75 leading-[1.65]">
-            {limitedMode ? limitedNote : `${text.waitlistBannerBold} ${text.waitlistBannerText}`}
+            {statusMessage || (limitedMode ? limitedNote : `${text.waitlistBannerBold} ${text.waitlistBannerText}`)}
           </p>
         </div>
       )}

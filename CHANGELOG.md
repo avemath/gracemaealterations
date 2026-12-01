@@ -4,6 +4,7 @@ Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
 ## Smoother tools, December 2026
 
+- `feat: write the gold box yourself`: Site Settings opens on a new first tab, "What you're taking on", with "The gold box on the home page" (any wording, shown exactly as written, and also in the banner at the top of the contact page) and "Hide the gold box". Leave it empty and the box is written from the switches as before. Site Settings' other fields are sorted into tabs (Business details, Home page extras, Search & sharing) with plainer names, and Start here explains the gold box and taking a break.
 - `fix: the bustle explorer no longer feels clunky`:
   - The drawing and its controls sit side by side on computers, so picking a style no longer means scrolling away from the drawing to watch it change. On phones the controls sit right under the drawing: the bustle button and slider first, the styles in one row that scrolls sideways, and the three train lengths in even columns.
   - Nothing snaps back any more. A new style lets the current one down, swaps while the train is on the floor (where every style looks the same), then bustles the new one. A new train length grows or shrinks the train in place before it lifts again. Bustling takes about 2 seconds instead of 3, letting down about 1.

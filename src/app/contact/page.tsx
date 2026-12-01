@@ -37,6 +37,7 @@ export default async function ContactPage() {
         waitlistServices: site.waitlistServices,
         reopensLabel: site.reopensLabel,
         limitedNote: site.limitedNote,
+        statusMessage: site.statusMessage,
       }}
       text={{
         heroLabel: page.heroLabel,

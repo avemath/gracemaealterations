@@ -55,6 +55,8 @@ interface HomePageData {
     waitlistServices: string[];
     reopensLabel: string;
     limitedNote: string;
+    statusMessage: string;
+    statusHidden: boolean;
   };
   heroImage: SanityImageType | null;
   trustStats: { value: string; label: string }[];
@@ -189,6 +191,8 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
               </p>
 
               <AvailabilityPill
+                message={site.statusMessage}
+                hidden={site.statusHidden}
                 limitedMode={site.limitedMode}
                 reopensLabel={site.reopensLabel}
                 limitedNote={site.limitedNote}

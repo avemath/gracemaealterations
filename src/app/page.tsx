@@ -40,6 +40,8 @@ export default async function HomePage() {
           waitlistServices: site.waitlistServices,
           reopensLabel: site.reopensLabel,
           limitedNote: site.limitedNote,
+          statusMessage: site.statusMessage,
+          statusHidden: site.statusHidden,
         },
         heroImage: home.heroImage,
         trustStats: home.trustStats,
