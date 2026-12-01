@@ -31,9 +31,14 @@ const config: Config = {
       },
       animation: {
         "fade-up": "fadeUp 0.7s ease forwards",
+        "fade-in": "fadeIn 0.24s ease-out both",
         "scroll-hint": "scrollHint 2.2s ease-in-out infinite",
       },
       keyframes: {
+        fadeIn: {
+          "0%": { opacity: "0", transform: "translateY(3px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
         fadeUp: {
           "0%": { opacity: "0", transform: "translateY(24px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },

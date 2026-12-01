@@ -77,6 +77,17 @@ export default function PortfolioPageContent({ items, portfolioPageData, availab
   // Focus goes back to the thumbnail that opened the dialog.
   const thumbRefs = useRef<(HTMLDivElement | null)[]>([]);
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
+  /** Which way the photos are moving, so the next one slides in from that side. */
+  const [direction, setDirection] = useState(1);
+  const step = useCallback((by: -1 | 1) => {
+    setDirection(by);
+    setLightboxIndex((i) => {
+      if (i === null) return i;
+      const next = i + by;
+      return next < 0 || next >= filteredRef.current.length ? i : next;
+    });
+  }, []);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const lightboxRef = useFocusTrap<HTMLDivElement>(lightboxIndex !== null, closeLightbox);
 
   // "All" leads with bridal work, then tailoring, then everything else.
@@ -97,13 +108,9 @@ export default function PortfolioPageContent({ items, portfolioPageData, availab
   // Keyboard navigation for lightbox
   const handleKey = useCallback((e: KeyboardEvent) => {
     if (lightboxIndex === null) return;
-    if (e.key === "ArrowLeft")
-      setLightboxIndex((i) => (i !== null && i > 0 ? i - 1 : i));
-    if (e.key === "ArrowRight")
-      setLightboxIndex((i) =>
-        i !== null && i < filteredRef.current.length - 1 ? i + 1 : i
-      );
-  }, [lightboxIndex]);
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  }, [lightboxIndex, step]);
 
   useEffect(() => {
     window.addEventListener("keydown", handleKey);
@@ -294,6 +301,17 @@ export default function PortfolioPageContent({ items, portfolioPageData, availab
               ref={lightboxRef}
               className="fixed inset-0 z-50 flex items-center justify-center bg-near_black/96 p-4 lg:p-8"
               onClick={closeLightbox}
+              // Phones: swipe sideways for the next photo, down to close.
+              onTouchStart={(e) => { swipe.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }}
+              onTouchEnd={(e) => {
+                const start = swipe.current;
+                swipe.current = null;
+                if (!start) return;
+                const dx = e.changedTouches[0].clientX - start.x;
+                const dy = e.changedTouches[0].clientY - start.y;
+                if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+                else if (dy > 90 && dy > Math.abs(dx) * 1.5) closeLightbox();
+              }}
               role="dialog"
               aria-modal="true"
               aria-label={fill(text.portfolioLightbox, { item: lightboxItem.label })}
@@ -313,7 +331,7 @@ export default function PortfolioPageContent({ items, portfolioPageData, availab
             <button
               type="button"
               className="absolute left-4 lg:left-6 w-11 h-11 flex items-center justify-center text-ivory hover:text-gold transition-colors z-10 aria-disabled:opacity-25 aria-disabled:hover:text-ivory aria-disabled:cursor-default"
-              onClick={(e) => { e.stopPropagation(); if (lightboxIndex > 0) setLightboxIndex(lightboxIndex - 1); }}
+              onClick={(e) => { e.stopPropagation(); step(-1); }}
               aria-label={text.portfolioPrevious}
               aria-disabled={lightboxIndex === 0}
             >
@@ -323,7 +341,7 @@ export default function PortfolioPageContent({ items, portfolioPageData, availab
             <button
               type="button"
               className="absolute right-4 lg:right-6 w-11 h-11 flex items-center justify-center text-ivory hover:text-gold transition-colors z-10 aria-disabled:opacity-25 aria-disabled:hover:text-ivory aria-disabled:cursor-default"
-              onClick={(e) => { e.stopPropagation(); if (lightboxIndex < filtered.length - 1) setLightboxIndex(lightboxIndex + 1); }}
+              onClick={(e) => { e.stopPropagation(); step(1); }}
               aria-label={text.portfolioNext}
               aria-disabled={lightboxIndex === filtered.length - 1}
             >
@@ -331,12 +349,14 @@ export default function PortfolioPageContent({ items, portfolioPageData, availab
             </button>
 
             {/* Image */}
+            {/* The whole photo, at its own shape: most of the work is portrait,
+                and a fixed landscape frame cropped gowns to the waist. */}
             <motion.div
               key={lightboxIndex}
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              initial={{ x: direction * 36, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="relative max-w-3xl w-full"
               onClick={(e) => e.stopPropagation()}
             >
@@ -345,8 +365,8 @@ export default function PortfolioPageContent({ items, portfolioPageData, availab
                 placeholderLabel={lightboxItem.label}
                 placeholderRatio="landscape"
                 alt={lightboxItem.image?.alt ?? lightboxItem.label}
-                width={1200}
-                height={800}
+                sizes="(min-width: 1024px) 768px, 100vw"
+                className="!object-contain !w-auto !h-auto max-w-full max-h-[calc(100svh-9rem)] mx-auto"
               />
               {/* Caption bar */}
               <div className="flex items-start justify-between gap-6 mt-4 px-1">

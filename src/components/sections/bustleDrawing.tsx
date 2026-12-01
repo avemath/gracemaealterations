@@ -114,6 +114,20 @@ const HEM_HALF = 112;
 const HEM_CURVE = 12;
 export const TRAIN_LEN: Record<TrainId, number> = { sweep: 26, chapel: 60, cathedral: 96 };
 
+/** The train lengths in order, so a length can sit between two of them. */
+export const TRAIN_ORDER: TrainId[] = ["sweep", "chapel", "cathedral"];
+
+/**
+ * A train length for a position along TRAIN_ORDER (0 = sweep, 2 = cathedral).
+ * Fractions fall in between, so changing the train can grow or shrink it
+ * smoothly instead of jumping.
+ */
+function lengthAt(table: Record<TrainId, number>, k: number) {
+  const c = Math.min(TRAIN_ORDER.length - 1, Math.max(0, k));
+  const i = Math.min(TRAIN_ORDER.length - 2, Math.floor(c));
+  return lerp(table[TRAIN_ORDER[i]], table[TRAIN_ORDER[i + 1]], c - i);
+}
+
 function halfAt(y: number, hemHalf: number) {
   const k = Math.min(1, Math.max(0, (y - WAIST_Y) / (FLOOR - WAIST_Y)));
   return WAIST_HALF + (hemHalf - WAIST_HALF) * Math.pow(k, 0.85);
@@ -215,18 +229,19 @@ function Mover({
 
 export function BackView({
   style,
-  train,
+  trainK,
   t,
   n,
   uid,
 }: {
   style: BustleStyleId;
-  train: TrainId;
+  /** Position along TRAIN_ORDER; fractions while the train is changing. */
+  trainK: number;
   t: number;
   n: number;
   uid: string;
 }) {
-  const L = TRAIN_LEN[train];
+  const L = lengthAt(TRAIN_LEN, trainK);
   const detachable = style === "detachable-train";
   // The loops travel first; the train follows them up.
   const lift = detachable ? 1 : phase(t, 0.08, 1);
@@ -653,16 +668,17 @@ function sideSkirt() {
 
 export function SideView({
   style,
-  train,
+  trainK,
   t,
   uid,
 }: {
   style: BustleStyleId;
-  train: TrainId;
+  /** Position along TRAIN_ORDER; fractions while the train is changing. */
+  trainK: number;
   t: number;
   uid: string;
 }) {
-  const Ls = S_TRAIN[train];
+  const Ls = lengthAt(S_TRAIN, trainK);
   const move = phase(t, 0, 0.92);
   const settle = phase(t, 0.1, 1);
 

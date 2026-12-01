@@ -56,6 +56,8 @@ export interface SanitySiteSettings {
   waitlistServices?: string[];
   reopensLabel?: string;
   limitedNote?: string;
+  statusMessage?: string;
+  statusHidden?: boolean;
   trustItems?: string[];
   instagramPosts?: { image?: SanityImage; permalink?: string; alt?: string }[];
 }
@@ -577,6 +579,9 @@ export async function getMergedSite() {
     waitlistServices: s?.waitlistServices ?? SITE.waitlistServices,
     reopensLabel: s?.reopensLabel ?? SITE.reopensLabel,
     limitedNote: s?.limitedNote ?? SITE.limitedNote,
+    /** Grace's own words for the gold box, when she has written them. */
+    statusMessage: s?.statusMessage?.trim() ?? "",
+    statusHidden: s?.statusHidden ?? false,
     trustItems: s?.trustItems?.length ? s.trustItems : SITE.trustItems,
     instagramPosts: s?.instagramPosts ?? [],
   };
