@@ -113,13 +113,34 @@ export default function ServicesPageContent({
           <div
             >
             <p className="section-label text-gold_ink mb-4">{page.heroLabel}</p>
-              <h1 className="font-cormorant font-light italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-charcoal mb-5">
+              <h1 className="font-cormorant italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.02em] text-charcoal mb-5">
               {text.servicesHeading}
             </h1>
             <div className="w-12 h-px bg-gold" aria-hidden="true" />
           </div>
         </div>
       </section>
+
+      {/* ── AT A GLANCE ───────────────────────────────────────── */}
+      {/* Every service and its price on one line, each a jump to its section,
+          so nobody has to scroll three long sections to compare. */}
+      <nav aria-label={page.heroLabel} className="bg-ivory border-y border-blush px-6">
+        <ul className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-blush">
+          {services.map((service) => (
+            <li key={service._id}>
+              <a
+                href={`#${service.id}`}
+                className="group flex sm:flex-col items-baseline sm:items-start justify-between gap-1 py-4 sm:py-6 sm:px-6 hover:text-gold_ink transition-colors duration-300"
+              >
+                <span className="font-cormorant italic text-charcoal text-xl group-hover:text-gold_ink transition-colors duration-300">{service.title}</span>
+                <span className="font-jost text-charcoal/75 text-sm lining-nums">
+                  {isWaitlisted(service.id) ? fill(text.servicesWaitlistLink, { first: service.title.split(" ")[0] }) : service.priceRange}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       {/* ── SERVICE SECTIONS ──────────────────────────────────── */}
       <div>
@@ -143,7 +164,7 @@ export default function ServicesPageContent({
 
                 {isWaitlisted(service.id) && (
                   <div className="border border-gold/30 bg-gold/5 p-5 mb-8 max-w-2xl">
-                    <p className="font-jost text-charcoal/70 text-sm leading-relaxed">
+                    <p className="font-jost text-charcoal/80 text-base leading-relaxed">
                       {fill(text.servicesWaitlistNote, { service: service.title, reopens: reopensLabel })}
                     </p>
                     <Link
@@ -155,21 +176,35 @@ export default function ServicesPageContent({
                   </div>
                 )}
 
-                <h2
-                  id={`${service.id}-heading`}
-                  className="font-cormorant italic text-[clamp(2rem,3.5vw,3.25rem)] leading-[1.1] text-charcoal mb-6"
-                >
-                  {service.title}
-                </h2>
-                <div className="mb-12">
-                  <p className="font-jost text-charcoal/75 text-base leading-relaxed max-w-2xl">
-                    {service.description}
-                  </p>
-
-                  {limitedMode && service.id === "custom" && !isWaitlisted(service.id) && (
-                    <p className="font-jost text-charcoal/75 text-base leading-relaxed max-w-2xl mt-4">
-                      {fill(text.servicesCustomNote, { reopens: reopensLabel })}
+                <div className={`mb-12 grid grid-cols-1 gap-8 ${service.cardImage ? "md:grid-cols-[3fr_2fr] md:gap-12 md:items-center" : ""}`}>
+                  <div>
+                    <h2
+                      id={`${service.id}-heading`}
+                      className="font-cormorant italic text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.08] text-charcoal mb-6"
+                    >
+                      {service.title}
+                    </h2>
+                    <p className="font-jost text-charcoal/80 text-base lg:text-lg leading-relaxed max-w-2xl">
+                      {service.description}
                     </p>
+
+                    {limitedMode && service.id === "custom" && !isWaitlisted(service.id) && (
+                      <p className="font-jost text-charcoal/80 text-base lg:text-lg leading-relaxed max-w-2xl mt-4">
+                        {fill(text.servicesCustomNote, { reopens: reopensLabel })}
+                      </p>
+                    )}
+                  </div>
+                  {/* The same photo as the service's card on the home page. */}
+                  {service.cardImage && (
+                    <div className="relative aspect-[4/3] md:aspect-[4/5] overflow-hidden">
+                      <SanityImage
+                        image={service.cardImage}
+                        fill
+                        placeholderLabel="SERVICE_CARD_IMAGE"
+                        sizes="(min-width:768px) 40vw, 100vw"
+                        aria-hidden
+                      />
+                    </div>
                   )}
                 </div>
 
@@ -180,7 +215,7 @@ export default function ServicesPageContent({
                     </h3>
                     <ul className="space-y-3" role="list">
                       {service.services.map((item, j) => (
-                        <li key={j} className="flex items-start gap-3 font-jost text-sm text-charcoal/70">
+                        <li key={j} className="flex items-start gap-3 font-jost text-base text-charcoal/80">
                           {CHECK_ICON}
                           {item}
                         </li>
@@ -192,13 +227,13 @@ export default function ServicesPageContent({
                     <h3 className="font-jost font-medium text-charcoal text-xs tracking-[0.22em] uppercase mb-5">
                       {text.servicesPricing}
                     </h3>
-                    <p className="font-cormorant font-medium text-charcoal leading-none mb-2 lining-nums text-[1.5rem]">
+                    <p className="font-cormorant text-charcoal leading-none mb-2 lining-nums text-[2.25rem]">
                       {service.priceRange}
                     </p>
-                    <p className="font-jost text-charcoal/75 text-xs">{service.priceNote}</p>
+                    <p className="font-jost text-charcoal/75 text-sm">{service.priceNote}</p>
 
                     {service.typicalTimeline && (
-                      <p className="mt-6 font-jost text-charcoal/75 text-sm leading-[1.65]">
+                      <p className="mt-6 font-jost text-charcoal/80 text-base leading-[1.65]">
                         <span className="font-medium text-charcoal">{text.servicesTimeline} </span>
                         {service.typicalTimeline}
                       </p>
@@ -206,8 +241,8 @@ export default function ServicesPageContent({
 
                     {service.freeConsult && (
                       <div className="border border-gold/25 bg-gold/5 p-5 mt-6">
-                        <p className="font-jost text-charcoal/75 text-xs leading-relaxed">
-                          ✦&nbsp;&nbsp;{service.freeConsult}
+                        <p className="font-jost text-charcoal/80 text-sm leading-relaxed">
+                          {service.freeConsult}
                         </p>
                       </div>
                     )}

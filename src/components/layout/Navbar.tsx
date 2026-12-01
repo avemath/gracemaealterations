@@ -54,26 +54,20 @@ export default function Navbar({
   // Close menu on route change
   useEffect(() => { setMenuOpen(false); }, [pathname]);
 
-  const showBg = scrolled || menuOpen;
+  // Always the light header. The dark see-through bar it used to start with
+  // read as a grey smudge over the ivory heroes (home, services, about), and
+  // one steady header looks calmer from page to page. Scrolling only deepens
+  // its shadow.
+  const showBg = true;
 
   return (
     <>
       {/* ── HEADER — z-50 so it always floats above the mobile menu ── */}
       <header className="fixed top-0 left-0 right-0 z-50" role="banner">
 
-        {/* Dark bar — visible when not scrolled, fades out on scroll */}
+        {/* Ivory background */}
         <div
-          className={`absolute inset-0 pointer-events-none transition-opacity duration-500 backdrop-blur-sm shadow-[0_1px_0_rgba(250,247,242,0.14)] ${showBg ? "opacity-0" : "opacity-100"}`}
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(18,16,16,0.82) 0%, rgba(18,16,16,0.74) 70%, rgba(18,16,16,0.58) 100%)",
-          }}
-          aria-hidden="true"
-        />
-
-        {/* Ivory background layer — fades in on scroll */}
-        <div
-          className={`absolute inset-0 pointer-events-none transition-opacity duration-500 backdrop-blur-md shadow-[0_1px_0_rgba(232,224,216,0.8)] ${showBg ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 pointer-events-none transition-shadow duration-500 backdrop-blur-md ${scrolled ? "shadow-[0_1px_0_rgba(232,224,216,0.9),0_6px_24px_rgba(28,28,28,0.06)]" : "shadow-[0_1px_0_rgba(232,224,216,0.8)]"}`}
           style={{ background: "rgba(250,247,242,0.93)" }}
           aria-hidden="true"
         />
@@ -99,7 +93,7 @@ export default function Navbar({
                 key={link.href}
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
-                className={`relative font-jost font-medium text-xs tracking-[0.18em] uppercase transition-colors duration-300 group ${
+                className={`relative font-jost font-medium text-[0.8125rem] tracking-[0.16em] uppercase transition-colors duration-300 group ${
                   showBg
                     ? pathname === link.href ? "text-charcoal" : "text-gold_ink hover:text-charcoal"
                     : pathname === link.href ? "text-gold_light" : "text-ivory hover:text-gold_light"

@@ -328,10 +328,10 @@ export default function ProcessSteps({
                     )}
                   </div>
 
-                  <h3 className="font-cormorant italic text-ivory text-xl leading-snug">
+                  <h3 className="font-cormorant italic text-ivory text-2xl leading-snug">
                     {step.title}
                   </h3>
-                  <p className="font-jost text-ivory/60 text-sm leading-relaxed">
+                  <p className="font-jost text-ivory/80 text-base leading-relaxed">
                     {step.body}
                   </p>
                 </div>
@@ -513,8 +513,8 @@ export default function ProcessSteps({
                       </span>
                     )}
                   </div>
-                  <h3 className="font-cormorant italic text-ivory text-xl mb-2">{step.title}</h3>
-                  <p className="font-jost text-ivory/60 text-sm leading-relaxed">{step.body}</p>
+                  <h3 className="font-cormorant italic text-ivory text-2xl mb-2">{step.title}</h3>
+                  <p className="font-jost text-ivory/80 text-base leading-relaxed">{step.body}</p>
                 </div>
               ))}
             </div>
@@ -526,7 +526,7 @@ export default function ProcessSteps({
         <div data-reveal
               className="text-center mt-14 lg:mt-16"
             >
-          <p className="font-jost text-ivory/60 text-sm tracking-[0.18em] uppercase mb-6">
+          <p className="font-jost text-ivory/75 text-sm tracking-[0.18em] uppercase mb-6">
             {ctaText}
           </p>
           <Link href={ctaHref} className="btn-outline-ivory">

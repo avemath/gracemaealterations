@@ -31,7 +31,7 @@ export default async function PoliciesPage() {
       <section className="bg-near_black" aria-label={text.policiesHeroRegion}>
         <div className="max-w-3xl mx-auto px-6 lg:px-12 pt-36 lg:pt-44 pb-14">
           <p className="section-label text-gold mb-4">{text.policiesEyebrow}</p>
-          <h1 className="font-cormorant font-light italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory">
+          <h1 className="font-cormorant italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory">
             {policies.heading ?? text.policiesHeading}
           </h1>
           {policies.intro && (

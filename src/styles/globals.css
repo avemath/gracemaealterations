@@ -2,15 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The site's type is Georgia for headings and the system sans-serif for body
-   copy. Cormorant Garamond and Jost were tried in September 2026 and dropped:
-   the light italic was harder to read. The variable names are historical;
-   the font-cormorant and font-jost classes use these stacks. No web fonts
-   are downloaded. */
-:root {
-  --font-cormorant: Georgia, "Times New Roman", serif;
-  --font-jost: sans-serif;
-}
+/* Headings are Newsreader and body copy is Figtree, both self-hosted and set
+   up in app/layout.tsx (Cormorant Garamond and Jost were tried in September
+   2026 and dropped: the light italic was harder to read). The variable names
+   are historical; the font-cormorant and font-jost classes use them. */
 
 @media (prefers-reduced-motion: reduce) {
   html {

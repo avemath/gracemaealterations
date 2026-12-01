@@ -462,7 +462,7 @@ export default function ContactPageContent({
           <div
             >
             <p className="section-label text-gold mb-4">{text.heroLabel}</p>
-            <h1 className="font-cormorant font-light italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory mb-5">
+            <h1 className="font-cormorant italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory mb-5">
               {text.heroHeading}
             </h1>
             <div className="w-12 h-px bg-gold" aria-hidden="true" />
@@ -473,7 +473,7 @@ export default function ContactPageContent({
       {/* ── AVAILABILITY BANNER ────────────────────────────────── */}
       {(statusMessage || limitedMode || siteWideWaitlist) && (
         <div className="bg-gold/10 border-y border-gold/25 px-6 py-5" role="status">
-          <p className="max-w-3xl mx-auto font-jost text-sm text-charcoal/75 leading-[1.65]">
+          <p className="max-w-3xl mx-auto font-jost text-base text-charcoal/80 leading-[1.65]">
             {statusMessage || (limitedMode ? limitedNote : `${text.waitlistBannerBold} ${text.waitlistBannerText}`)}
           </p>
         </div>
@@ -581,7 +581,7 @@ export default function ContactPageContent({
                             <span className="block font-cormorant text-charcoal text-xl leading-tight mb-1.5">
                               {card.title}
                             </span>
-                            <span className="block font-jost text-charcoal/75 text-sm leading-[1.5]">
+                            <span className="block font-jost text-charcoal/80 text-base leading-[1.5]">
                               {card.blurb}
                             </span>
                           </span>

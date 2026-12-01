@@ -54,7 +54,7 @@ export default async function GuidesPage() {
       <section className="bg-near_black" aria-label="Guides hero">
         <div className="max-w-5xl mx-auto px-6 lg:px-12 pt-36 lg:pt-44 pb-14">
           <p className="section-label text-gold mb-4">{text.guidesLabel}</p>
-          <h1 className="font-cormorant font-light italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory">
+          <h1 className="font-cormorant italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory">
             {text.guidesHeading}
           </h1>
           <p className="font-jost text-ivory/75 text-base leading-[1.65] max-w-[65ch] mt-6">
@@ -83,7 +83,7 @@ export default async function GuidesPage() {
                     {guide.title}
                   </h2>
                   {guide.summary && (
-                    <p className="font-jost text-charcoal/75 text-sm leading-[1.65] mt-2 max-w-[65ch]">
+                    <p className="font-jost text-charcoal/80 text-base leading-[1.65] mt-2 max-w-[65ch]">
                       {guide.summary}
                     </p>
                   )}
