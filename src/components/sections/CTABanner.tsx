@@ -37,19 +37,6 @@ export default function CTABanner({
 
   return (
     <section className="relative bg-near_black py-20 lg:py-28 px-6 overflow-hidden" aria-labelledby="cta-heading">
-      {/* Subtle decorative element */}
-      <div
-        className="absolute inset-0 flex items-center justify-center select-none pointer-events-none opacity-[0.03]"
-        aria-hidden="true"
-      >
-        <span
-          className="font-cormorant text-ivory"
-          style={{ fontSize: "clamp(16rem, 40vw, 36rem)", lineHeight: 1 }}
-        >
-          ✦
-        </span>
-      </div>
-
       {/* Thin gold lines — top and bottom edges */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" aria-hidden="true" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" aria-hidden="true" />
@@ -68,7 +55,7 @@ export default function CTABanner({
             {copy.headline}
           </h2>
 
-          <p className="font-jost text-ivory/75 text-sm lg:text-base leading-[1.65] max-w-[52ch] mx-auto mb-10">
+          <p className="font-jost text-ivory/80 text-base lg:text-lg leading-[1.65] max-w-[52ch] mx-auto mb-10">
             {copy.subhead}
           </p>
 

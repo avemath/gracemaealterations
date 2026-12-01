@@ -126,7 +126,7 @@ export default async function GuidePage({ params }: { params: { slug: string } }
                 {text.guideBackLink}
               </Link>
             </nav>
-            <h1 className="font-cormorant font-light italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory">
+            <h1 className="font-cormorant italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory">
               {guide.title}
             </h1>
             {guide.summary && (
@@ -188,7 +188,7 @@ export default async function GuidePage({ params }: { params: { slug: string } }
                         {step.title}
                       </h2>
                       {step.detail && (
-                        <p className="font-jost text-charcoal/75 text-sm leading-[1.65] mt-1 max-w-[65ch]">
+                        <p className="font-jost text-charcoal/80 text-base leading-[1.7] mt-1 max-w-[65ch]">
                           {step.detail}
                         </p>
                       )}

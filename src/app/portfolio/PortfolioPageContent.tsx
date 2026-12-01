@@ -133,7 +133,7 @@ export default function PortfolioPageContent({ items, portfolioPageData, availab
           <div
             >
             <p className="section-label text-gold mb-4">{portfolioPageData.heroLabel}</p>
-              <h1 className="font-cormorant font-light italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory mb-5">{portfolioPageData.heroHeading}</h1>
+              <h1 className="font-cormorant italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory mb-5">{portfolioPageData.heroHeading}</h1>
             <div className="w-12 h-px bg-gold mb-5" aria-hidden="true" />
             <p className="font-jost text-ivory/50 text-base max-w-lg leading-relaxed">
               {portfolioPageData.heroSubtext}
@@ -190,7 +190,7 @@ export default function PortfolioPageContent({ items, portfolioPageData, availab
                 {portfolioPageData.featuredHeading}
               </h2>
               <div className="w-10 h-px bg-gold mb-6" aria-hidden="true" />
-              <p className="font-jost text-charcoal/75 text-sm leading-relaxed">
+              <p className="font-jost text-charcoal/80 text-base leading-relaxed">
                 {portfolioPageData.featuredBody}
               </p>
             </div>
@@ -373,12 +373,12 @@ export default function PortfolioPageContent({ items, portfolioPageData, availab
                 <div>
                   <p className="font-cormorant italic text-ivory/80 text-base">{lightboxItem.label}</p>
                   {lightboxItem.caption && (
-                    <p className="font-jost text-ivory/55 text-xs leading-relaxed mt-1">
+                    <p className="font-jost text-ivory/75 text-sm leading-relaxed mt-1">
                       {lightboxItem.caption}
                     </p>
                   )}
                 </div>
-                <p className="font-jost text-ivory/55 text-xs tracking-widest flex-shrink-0 mt-1">
+                <p className="font-jost text-ivory/70 text-xs tracking-widest flex-shrink-0 mt-1">
                   {lightboxIndex + 1} / {filtered.length}
                 </p>
               </div>

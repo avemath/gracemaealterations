@@ -41,7 +41,7 @@ export async function LandingPage({ slug }: { slug: string }) {
     <article>
       <section className="bg-near_black" aria-label={text.landingHeroRegion}>
         <div className="max-w-3xl mx-auto px-6 lg:px-12 pt-36 lg:pt-44 pb-14">
-          <h1 className="font-cormorant font-light italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory">
+          <h1 className="font-cormorant italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory">
             {page.title}
           </h1>
           {page.intro && (

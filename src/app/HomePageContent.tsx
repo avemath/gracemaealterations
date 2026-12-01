@@ -148,7 +148,7 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
             rather than at a fixed 52%, which left a wide empty band between
             the words and Grace on laptop and desktop screens. */}
         <div
-          className="relative z-[2] w-full aspect-[1024/1210] -mt-4 overflow-hidden lg:mt-0 lg:absolute lg:inset-y-0 lg:right-0 lg:w-auto lg:left-[min(52%,calc(max(0px,50%_-_40rem)_+_600px))] lg:aspect-auto"
+          className="relative z-[2] w-full aspect-[5/4] sm:aspect-[4/3] mt-16 overflow-hidden lg:mt-0 lg:absolute lg:inset-y-0 lg:right-0 lg:w-auto lg:left-[min(52%,calc(max(0px,50%_-_40rem)_+_600px))] lg:aspect-auto"
           aria-hidden="true"
         >
           {/* Parallax inner — taller than container so there's room to translate */}
@@ -159,6 +159,7 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
               priority
               placeholderLabel="HERO_PORTRAIT_IMAGE"
               placeholderRatio="portrait"
+              keepTop
               alt={heroImage?.alt ?? fill(t.homeHeroAlt, { name: site.name })}
               sizes="(min-width:1024px) 72vw, 100vw"
             />
@@ -181,7 +182,7 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
               On a phone the copy sits straight under the photo: a min-h-screen
               block there left half a screen of empty ivory. */}
           <div className="lg:min-h-screen flex items-center">
-            <div className="w-full lg:max-w-[520px] pt-10 pb-14 lg:py-0">
+            <div className="w-full lg:max-w-[540px] pt-8 pb-12 lg:py-0">
 
               {/* No reveal on anything in the hero: it is the first screen, and on
                   a phone the intro and buttons sat below the reveal line, so
@@ -201,19 +202,20 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
                 text={t}
               />
 
-                <h1 className="font-cormorant font-light italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-charcoal">
+                <h1 className="font-cormorant italic text-[clamp(2.75rem,6vw,5.75rem)] leading-[1] tracking-[-0.02em] text-charcoal">
                   {site.tagline}
                 </h1>
 
-              <div className="w-12 h-px bg-gold my-8" aria-hidden="true" />
+              <div className="w-12 h-px bg-gold my-6 lg:my-8" aria-hidden="true" />
 
-              <p className="font-jost text-charcoal/75 text-base lg:text-lg max-w-sm mb-10 leading-relaxed">
+              <p className="font-jost text-charcoal/80 text-lg lg:text-xl max-w-md mb-8 lg:mb-10 leading-relaxed">
                 {t.homeIntro}
               </p>
 
-              <div className="flex flex-wrap gap-4">
-                <Button variant="gold" href={primary.href}>{primary.label}</Button>
-                <Button variant="outline" href={secondary.href}>{secondary.label}</Button>
+              {/* Full width and stacked on phones, so both are easy to hit. */}
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
+                <Button variant="gold" href={primary.href} className="text-center">{primary.label}</Button>
+                <Button variant="outline" href={secondary.href} className="text-center">{secondary.label}</Button>
               </div>
 
             </div>
@@ -227,7 +229,7 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
           className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden lg:flex flex-col items-center gap-2 pointer-events-none"
           aria-hidden="true"
         >
-          <span className="font-jost text-[0.6rem] tracking-[0.25em] uppercase text-charcoal/75">{t.homeScroll}</span>
+          <span className="font-jost text-[0.6875rem] tracking-[0.25em] uppercase text-charcoal/75">{t.homeScroll}</span>
           {/* CSS keyframes rather than a permanent Framer rAF loop. */}
           <span className="block w-px h-8 bg-gold/50 animate-scroll-hint" />
         </div>
@@ -236,20 +238,19 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
       {/* ── STATS BAR ─────────────────────────────────────────── */}
       {/* Big gold figures, with the garment count ticking up as it scrolls
           in. gold_dark is 3.2:1 on ivory, which passes for text this large. */}
-      <section className="bg-ivory border-y border-blush py-10 lg:py-14" aria-label={t.homeStatsRegion}>
+      {/* One row of three at every width: stacked on phones it took a whole
+          screen, and on desktop the long values wrapped mid-phrase. */}
+      <section className="bg-ivory border-y border-blush py-4 sm:py-10 lg:py-12" aria-label={t.homeStatsRegion}>
         <div className="max-w-5xl mx-auto px-6">
-          <ul className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-0">
+          {/* Phones: three short rows, figure and label side by side.
+              Wider: three columns. */}
+          <ul className="divide-y sm:divide-y-0 sm:grid sm:grid-cols-3 sm:divide-x divide-gold/30">
             {trustStats.map((stat, i) => (
-              <li key={i} className="flex items-center">
-                {i > 0 && (
-                  <span className="hidden sm:block w-px h-12 bg-gold/40 mx-10 lg:mx-16" aria-hidden="true" />
-                )}
-                <div className="text-center">
-                  <p className="font-cormorant text-gold_dark text-3xl lg:text-4xl font-light leading-tight">
-                    <CountUp value={stat.value} />
-                  </p>
-                  <p className="font-jost text-charcoal/75 text-xs tracking-[0.18em] uppercase mt-2">{stat.label}</p>
-                </div>
+              <li key={i} className="flex items-baseline justify-between gap-4 py-3 sm:block sm:py-0 sm:px-6 sm:text-center">
+                <p className="font-cormorant text-gold_dark text-2xl sm:text-3xl lg:text-4xl leading-tight [text-wrap:balance]">
+                  <CountUp value={stat.value} />
+                </p>
+                <p className="font-jost text-charcoal/75 text-xs tracking-[0.14em] sm:tracking-[0.18em] uppercase text-right sm:text-center sm:mt-2 [text-wrap:balance]">{stat.label}</p>
               </li>
             ))}
           </ul>
@@ -302,12 +303,12 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
                     </div>
                     <div className="w-8 h-px bg-gold/40 mb-6" aria-hidden="true" />
                     {isWaitlisted(service.id) && (
-                      <p className="font-jost text-[10px] tracking-[0.2em] uppercase text-gold mb-2">
+                      <p className="font-jost text-xs tracking-[0.18em] uppercase text-gold mb-2">
                         {fill(t.homeWaitlistTag, { reopens: site.reopensLabel })}
                       </p>
                     )}
-                    <h3 className="font-cormorant text-ivory text-2xl mb-3">{service.title}</h3>
-                    <p className="font-jost text-ivory/70 text-sm leading-relaxed flex-1">
+                    <h3 className="font-cormorant text-ivory text-3xl mb-3">{service.title}</h3>
+                    <p className="font-jost text-ivory/80 text-base leading-relaxed flex-1">
                       {service.id === "tailoring"
                         ? t.homeTailoringLine
                         : service.shortDescription}
@@ -357,7 +358,7 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
             >
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-2 font-jost text-xs text-gold_ink tracking-[0.18em] uppercase hover:text-charcoal transition-colors duration-300"
+                className="inline-flex items-center gap-2 py-2 font-jost text-xs text-gold_ink tracking-[0.18em] uppercase hover:text-charcoal transition-colors duration-300"
               >
                 {t.homeViewAll} <ArrowRight />
               </Link>
@@ -381,13 +382,15 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
                     sizes="(min-width:1024px) 25vw, 50vw"
                   />
                 </div>
-                <div className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/55 transition-all duration-500" aria-hidden="true" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-400 ease-out">
-                  <p className="font-cormorant italic text-ivory text-lg leading-tight">{item.label}</p>
+                {/* The name always sits on a dark fade so it reads over lace; the
+                    caption joins it on hover (and stays off phones, where four
+                    lines over a half-width photo covered the dress). */}
+                <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-near_black/80 to-transparent group-hover:h-3/5 transition-all duration-500" aria-hidden="true" />
+                <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4">
+                  <p className="font-cormorant italic text-ivory text-lg sm:text-xl leading-tight">{item.label}</p>
                   {item.caption && (
-                    <p className="font-jost text-ivory/75 text-xs leading-snug mt-1">{item.caption}</p>
+                    <p className="hidden lg:block font-jost text-ivory/85 text-xs leading-snug mt-1 max-h-0 overflow-hidden opacity-0 group-hover:max-h-24 group-hover:opacity-100 transition-all duration-500">{item.caption}</p>
                   )}
-                  <div className="w-6 h-px bg-gold mt-2" aria-hidden="true" />
                 </div>
               </div>
             ))}
@@ -414,14 +417,15 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
       {/* ── ABOUT TEASER ──────────────────────────────────────── */}
       <section className="bg-blush py-16 lg:py-24 px-6" aria-labelledby="about-teaser-heading">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[5fr_6fr] gap-12 lg:gap-20 items-center">
 
-            <div className="relative">
-              <div className="overflow-hidden">
+            <div className="relative max-w-md w-full mx-auto lg:mx-0 lg:justify-self-end">
+              <div className="overflow-hidden aspect-[4/5]">
                 <SanityImage
                   image={aboutSecondaryImage}
                   placeholderLabel="ABOUT_SECONDARY_IMAGE"
                   placeholderRatio="tall"
+                  className="!h-full"
                 />
               </div>
               <div data-reveal
@@ -434,10 +438,10 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
             >
               <p className="section-label mb-6">{text.aboutTeaserLabel}</p>
               <div className="w-12 h-px bg-gold mb-8" aria-hidden="true" />
-              <blockquote className="font-cormorant italic text-charcoal text-2xl lg:text-3xl leading-snug mb-8 border-l-2 border-gold pl-6">
+              <blockquote className="font-cormorant italic text-charcoal text-3xl lg:text-[2.75rem] leading-[1.15] mb-8 border-l-2 border-gold pl-6">
                 &ldquo;{bio.pullQuote}&rdquo;
               </blockquote>
-              <p className="font-jost text-charcoal/75 text-sm leading-[1.65] mb-10 max-w-[65ch]">
+              <p className="font-jost text-charcoal/80 text-base lg:text-lg leading-[1.7] mb-10 max-w-[52ch]">
                 {t.homeAboutText}
               </p>
               <Link

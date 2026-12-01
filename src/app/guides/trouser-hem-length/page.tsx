@@ -75,7 +75,7 @@ export default async function TrouserHemLengthPage() {
                 {text.guideBackLink}
               </Link>
             </nav>
-            <h1 className="font-cormorant font-light italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory">
+            <h1 className="font-cormorant italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory">
               {title}
             </h1>
             <p className="font-jost text-ivory/75 text-base leading-[1.65] max-w-[65ch] mt-6">{summary}</p>

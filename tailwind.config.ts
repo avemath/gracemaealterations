@@ -8,6 +8,12 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // The two small sizes run a little larger than Tailwind's defaults: at
+      // 12px and 14px most of the site's notes and labels were a strain.
+      fontSize: {
+        xs: ["0.8125rem", { lineHeight: "1.25rem" }],
+        sm: ["0.9375rem", { lineHeight: "1.5rem" }],
+      },
       screens: {
         // Phones and tablets, where nothing can hover: anything revealed on
         // hover has to be shown outright instead.

@@ -193,7 +193,7 @@ export default function TestimonialCarousel({
 function Slide({ testimonial, text }: { testimonial: SanityTestimonial; text: ReviewsText }) {
   return (
     <div className="relative z-10 flex flex-col items-center text-center px-4 lg:px-20 pt-12">
-      <blockquote className="font-cormorant italic text-charcoal text-xl lg:text-2xl xl:text-[1.65rem] leading-relaxed mb-8 max-w-2xl">
+      <blockquote className="font-cormorant italic text-charcoal text-2xl lg:text-3xl leading-[1.4] mb-8 max-w-2xl">
         &ldquo;{testimonial.quote}&rdquo;
       </blockquote>
       <div className="w-8 h-px bg-gold mb-5" aria-hidden="true" />
@@ -206,7 +206,7 @@ function Slide({ testimonial, text }: { testimonial: SanityTestimonial; text: Re
         </p>
       )}
       {testimonial.source && testimonial.source !== "Direct" && (
-        <p className="mt-3 border border-gold/40 px-2.5 py-1 font-jost text-[10px] tracking-[0.16em] uppercase text-gold_ink">
+        <p className="mt-3 border border-gold/40 px-2.5 py-1 font-jost text-xs tracking-[0.16em] uppercase text-gold_ink">
           {fill(text.reviewsVia, { source: testimonial.source })}
         </p>
       )}

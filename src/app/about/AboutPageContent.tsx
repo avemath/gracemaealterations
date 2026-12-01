@@ -117,7 +117,7 @@ export default function AboutPageContent({ site, about, values, text }: Props) {
             >
             {about.heroLabel}
           </p>
-            <h1 className="font-cormorant font-light italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory">
+            <h1 className="font-cormorant italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory">
               {site.name}
             </h1>
         </div>
@@ -135,9 +135,9 @@ export default function AboutPageContent({ site, about, values, text }: Props) {
                   {about.storyHeading}
                 </h2>
               <div className="w-12 h-px bg-gold mb-8" aria-hidden="true" />
-              <p className="font-jost text-charcoal/75 text-sm leading-relaxed mb-6">{about.paragraph1}</p>
-              <p className="font-jost text-charcoal/75 text-sm leading-relaxed mb-6">{about.paragraph2}</p>
-              <p className="font-jost text-charcoal/75 text-sm leading-relaxed">{about.paragraph3}</p>
+              <p className="font-jost text-charcoal/80 text-base lg:text-lg leading-[1.75] mb-6">{about.paragraph1}</p>
+              <p className="font-jost text-charcoal/80 text-base lg:text-lg leading-[1.75] mb-6">{about.paragraph2}</p>
+              <p className="font-jost text-charcoal/80 text-base lg:text-lg leading-[1.75]">{about.paragraph3}</p>
             </div>
 
             <div className="relative lg:sticky lg:top-28">
@@ -201,7 +201,7 @@ export default function AboutPageContent({ site, about, values, text }: Props) {
                 <motion.h3 variants={valText} className="font-cormorant text-charcoal text-2xl mb-3">
                   {value.title}
                 </motion.h3>
-                <motion.p variants={valText} className="font-jost text-charcoal/75 text-sm leading-relaxed">
+                <motion.p variants={valText} className="font-jost text-charcoal/80 text-base leading-relaxed">
                   {value.description}
                 </motion.p>
               </div>

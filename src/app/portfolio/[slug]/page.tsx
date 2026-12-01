@@ -70,7 +70,7 @@ export default async function CaseStudyPage({ params }: { params: { slug: string
                 {text.caseBreadcrumb}
               </Link>
             </nav>
-            <h1 className="font-cormorant font-light italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory">
+            <h1 className="font-cormorant italic text-[clamp(2.75rem,6vw,5.5rem)] leading-[1.02] tracking-[-0.01em] text-ivory">
               {item.label}
             </h1>
             {item.caption && (

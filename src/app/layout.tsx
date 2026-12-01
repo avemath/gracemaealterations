@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import "@/styles/globals.css";
 import SiteChrome from "@/components/layout/SiteChrome";
@@ -17,6 +18,33 @@ import { SITE_URL, jsonLdHtml, LANDING_SLUGS } from "@/lib/metadata";
 import { BUILT_IN_GUIDES } from "@/lib/builtInGuides";
 import { getText } from "@/lib/text";
 import { pickText } from "@/lib/cta";
+
+// Self-hosted, so nothing is fetched from Google and the text doesn't jump
+// when the fonts arrive (Next sizes the fallback to match). Newsreader is an
+// editorial serif cut for reading at every size, so it stays sturdy where the
+// light Cormorant italic did not; Figtree is a warm, open sans for the body.
+// The CSS variable names are historical: every font-cormorant and font-jost
+// class on the site picks these up.
+const display = localFont({
+  src: [
+    { path: "../fonts/newsreader-latin-wght-normal.woff2", style: "normal", weight: "200 800" },
+    { path: "../fonts/newsreader-latin-wght-italic.woff2", style: "italic", weight: "200 800" },
+  ],
+  variable: "--font-cormorant",
+  display: "swap",
+  fallback: ["Georgia", "Times New Roman", "serif"],
+  adjustFontFallback: "Times New Roman",
+});
+const body = localFont({
+  src: [
+    { path: "../fonts/figtree-latin-wght-normal.woff2", style: "normal", weight: "300 900" },
+    { path: "../fonts/figtree-latin-wght-italic.woff2", style: "italic", weight: "300 900" },
+  ],
+  variable: "--font-jost",
+  display: "swap",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
+  adjustFontFallback: "Arial",
+});
 
 /** First dollar figure in a range like "$75 – $450+", or null when quoted. */
 function minPrice(range?: string): number | null {
@@ -164,7 +192,7 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <head>
         {/* Every hero and portfolio image comes from here; opening the
             connection early saves a round trip on the LCP image. */}
