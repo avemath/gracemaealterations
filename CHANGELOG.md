@@ -2,6 +2,12 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+## Portfolio on phones, December 2026
+
+- `change: two photos a row on phones`: /portfolio showed one photo per row below 640px, about 15,000px of scrolling; it is now two columns (about 7,200px). Tablets and computers keep their layout (two columns, then three).
+- `fix: phone captions are readable`: at half the screen width, words laid over a photo covered most of it, so on phones the label and caption sit under each photo in dark text instead (15px and 13px). The "Case study" link stays on its photo.
+- `test: portfolio.spec.ts` checks two columns and the page height on phones, the captions' place, size and colour, filters and the lightbox on a tap, and three columns on desktop.
+
 ## Gelasio headings, December 2026
 
 - `change: headings are Gelasio`: Newsreader read as slightly off for the atelier, so headings now use Gelasio, drawn to Georgia's shapes and widths (Georgia was the heading font until September). It looks the same on every phone and computer, unlike Georgia itself, and Georgia is a near-exact stand-in while it loads. Body copy stays Figtree. Both are self-hosted from `src/fonts`; nothing is fetched from a font service. Chosen from ten pairings tried on the live pages.

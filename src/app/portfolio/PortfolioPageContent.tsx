@@ -207,11 +207,12 @@ export default function PortfolioPageContent({ items, portfolioPageData, availab
           <AnimatePresence mode="wait">
             <div data-reveal
               key={activeFilter}
-              className="columns-1 sm:columns-2 gap-3 lg:columns-auto lg:flex lg:items-start lg:gap-4"
+              className="columns-2 gap-2.5 sm:gap-3 lg:columns-auto lg:flex lg:items-start lg:gap-4"
             >
               {/* Three real columns from lg up. Below that the column wrappers
                   step aside (display: contents) and the photos flow through
-                  CSS columns in the same order. */}
+                  two CSS columns in the same order, phones included (one
+                  photo per row made the page about 15,000px tall). */}
               {columns.map((col, c) => (
               <div key={c} className="contents lg:block lg:flex-1 lg:min-w-0">
               {col.map((item, j) => { const i = offsets[c] + j; return (
@@ -222,8 +223,11 @@ export default function PortfolioPageContent({ items, portfolioPageData, availab
                   data-reveal
                   key={item._id}
                   style={{ "--reveal-delay": `${Math.min(i, 8) * 60}ms` } as React.CSSProperties}
-                  className="group relative break-inside-avoid mb-3 lg:mb-4"
+                  className="group relative break-inside-avoid mb-4 sm:mb-3 lg:mb-4"
                 >
+                  {/* The photo and its case study link share a box, so the link
+                      sits on the photo, never over the caption under it. */}
+                  <div className="relative">
                   <div
                     ref={(el) => { thumbRefs.current[i] = el; }}
                     className="relative overflow-hidden cursor-pointer"
@@ -246,12 +250,13 @@ export default function PortfolioPageContent({ items, portfolioPageData, availab
                       placeholderLabel={`PORTFOLIO_IMAGE_${i + 1}`}
                       placeholderRatio={i % 3 === 1 ? "landscape" : "portrait"}
                       alt={item.image?.alt ?? item.label}
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 1024px) 33vw, 50vw"
                     />
                     {/* Hover and keyboard-focus overlay */}
                     <div className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/50 group-focus-within:bg-charcoal/50 transition-all duration-500" aria-hidden="true" />
-                    {/* Label, slides up on hover; always shown on touch screens */}
-                    <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 group-focus-within:translate-y-0 transition-transform duration-400 ease-out touch:translate-y-0 touch:pt-12 touch:bg-gradient-to-t touch:from-near_black/85 touch:via-near_black/50 touch:to-transparent">
+                    {/* Label, slides up on hover; always shown on touch screens.
+                        Phones show it under the photo instead (below). */}
+                    <div className="hidden sm:block absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 group-focus-within:translate-y-0 transition-transform duration-400 ease-out touch:translate-y-0 touch:pt-12 touch:bg-gradient-to-t touch:from-near_black/85 touch:via-near_black/50 touch:to-transparent">
                       <p className="font-cormorant italic text-ivory text-lg leading-tight">{item.label}</p>
                       {item.caption && (
                         <p className="font-jost text-ivory/75 text-xs leading-snug mt-1">{item.caption}</p>
@@ -275,6 +280,15 @@ export default function PortfolioPageContent({ items, portfolioPageData, availab
                       <span className="sr-only">: {item.label}</span>
                     </Link>
                   )}
+                  </div>
+                  {/* Phones: two photos a row is too narrow to lay words over
+                      a photo, so the label and caption sit underneath. */}
+                  <div className="sm:hidden pt-2">
+                    <p className="font-cormorant italic text-charcoal text-[15px] leading-tight">{item.label}</p>
+                    {item.caption && (
+                      <p className="font-jost text-charcoal/75 text-[13px] leading-snug mt-1">{item.caption}</p>
+                    )}
+                  </div>
                 </div>
               ); })}
               </div>
