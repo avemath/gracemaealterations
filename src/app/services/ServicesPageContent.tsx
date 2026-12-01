@@ -307,10 +307,12 @@ export default function ServicesPageContent({
                         {text.servicesPartyHeading}
                       </h3>
                       <p className="font-jost text-charcoal/75 text-sm leading-[1.65] max-w-[65ch] mb-5">
-                        {text.servicesPartyBody}
+                        {isWaitlisted("party")
+                          ? fill(text.servicesPartyWaitlistBody, { reopens: reopensLabel })
+                          : text.servicesPartyBody}
                       </p>
                       <Link href="/contact?service=party" className="btn-outline">
-                        {text.ctaParty}
+                        {isWaitlisted("party") ? text.ctaPartyWaitlist : text.ctaParty}
                       </Link>
                     </div>
                   </>

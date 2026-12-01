@@ -99,6 +99,18 @@
       "long": true,
       "default": "Bridesmaids, mothers, flower girls: one point of contact, one pickup day."
     },
+    "cardPartyWaitlistTitle": {
+      "group": "choose",
+      "title": "Bridal party choice: title while on the waitlist",
+      "description": "Used while Site Settings lists Bridal party under services on waitlist. {reopens} becomes the reopening time from Site Settings.",
+      "default": "Bridal party ({reopens} waitlist)"
+    },
+    "cardPartyWaitlistBlurb": {
+      "group": "choose",
+      "title": "Bridal party choice: description while on the waitlist",
+      "long": true,
+      "default": "Bridesmaids, mothers, flower girls: join the waitlist and I'll reach out in order as dates open."
+    },
     "formHeading": {
       "group": "choose",
       "title": "Form heading",
@@ -115,6 +127,11 @@
       "group": "choose",
       "title": "Form heading for bridal while it's on the waitlist",
       "default": "Join the bridal waitlist"
+    },
+    "formHeadingPartyWaitlist": {
+      "group": "choose",
+      "title": "Form heading for bridal party while it's on the waitlist",
+      "default": "Join the bridal party waitlist"
     },
     "formAria": {
       "group": "choose",

@@ -14,14 +14,16 @@ interface Props {
   /** Limited availability: some services are waitlisted, the rest book normally. */
   limitedMode?: boolean;
   reopensLabel?: string;
+  /** Bridal party is on the waitlist too (Site Settings). */
+  partyWaitlisted?: boolean;
   /** The Studio's button words. */
   text?: CtaText;
 }
 
-export default function StickyMobileCTA({ limitedMode = false, reopensLabel = "", text }: Props) {
+export default function StickyMobileCTA({ limitedMode = false, reopensLabel = "", partyWaitlisted = false, text }: Props) {
   const [visible, setVisible] = useState(false);
   const pathname = usePathname();
-  const { main, alt } = pageCtas(pathname, { limitedMode, reopensLabel }, text);
+  const { main, alt } = pageCtas(pathname, { limitedMode, reopensLabel, partyWaitlisted }, text);
 
   const excluded =
     EXCLUDED.includes(pathname) || pathname.startsWith("/studio") || pathname.startsWith("/care");

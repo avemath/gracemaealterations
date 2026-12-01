@@ -55,6 +55,7 @@ export const CTA_DEFAULTS: CtaText = {
   ctaConsult: "Book a consultation",
   ctaServices: "View services",
   ctaParty: "Send a bridal party request",
+  ctaPartyWaitlist: "Join the bridal party waitlist",
   ctaTailoringOpen: "Tailoring and repairs are open now",
   ctaOr: "or {action}",
 };
@@ -62,6 +63,8 @@ export const CTA_DEFAULTS: CtaText = {
 export interface CtaSettings {
   limitedMode?: boolean;
   reopensLabel?: string;
+  /** Site Settings lists bridal party under services on waitlist. */
+  partyWaitlisted?: boolean;
 }
 
 export interface Cta {
@@ -115,7 +118,8 @@ export function pageCtas(
   const { primary, secondary } = ctas(site, text);
   if (!site.limitedMode) return { main: primary, alt: null };
   if (pathname === "/bridal-party-alterations") {
-    return { main: { label: text.ctaParty, href: "/contact?service=party" }, alt: secondary };
+    const label = site.partyWaitlisted ? text.ctaPartyWaitlist : text.ctaParty;
+    return { main: { label, href: "/contact?service=party" }, alt: secondary };
   }
   if (BRIDAL_PAGES.test(pathname)) {
     return { main: secondary, alt: { label: text.ctaTailoringOpen, href: primary.href } };

@@ -110,6 +110,7 @@ export default async function RootLayout({
   // The header, footer and sticky buttons are client components: each gets
   // only its own words from the Studio.
   const ctaText = pickText(text, "cta");
+  const partyWaitlisted = site.limitedMode && site.waitlistServices.includes("party");
   // Guides (the Studio's, then the built-in ones), then the landing pages,
   // which otherwise nothing on the site links to.
   const builtInSlugs = new Set(BUILT_IN_GUIDES.map((guide) => guide.slug));
@@ -238,8 +239,9 @@ export default async function RootLayout({
           <main id="main-content">{children}</main>
         </SiteChrome>
         </MotionProvider>
-        <StickyMobileCTA limitedMode={site.limitedMode} reopensLabel={site.reopensLabel} text={ctaText} />
-        <StickyDesktopCTA limitedMode={site.limitedMode} reopensLabel={site.reopensLabel} text={ctaText} />
+        {/* The bridal party page's sticky button follows the party lane. */}
+        <StickyMobileCTA limitedMode={site.limitedMode} reopensLabel={site.reopensLabel} partyWaitlisted={partyWaitlisted} text={ctaText} />
+        <StickyDesktopCTA limitedMode={site.limitedMode} reopensLabel={site.reopensLabel} partyWaitlisted={partyWaitlisted} text={ctaText} />
         <Analytics />
         {/* The Studio's "Edit on the page": outlines on every editable piece
             of text, and a refresh as soon as a change is made. Only for the

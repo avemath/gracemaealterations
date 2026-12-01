@@ -86,8 +86,14 @@
     "ctaParty": {
       "group": "buttons",
       "title": "Send a bridal party request",
-      "description": "Under \"Bridal party & mother of the bride\" on the services page, and the sticky button on the bridal party page while bridal is on the waitlist.",
+      "description": "Under \"Bridal party & mother of the bride\" on the services page, and the sticky button on the bridal party page while bridal is on the waitlist. While bridal party is on the waitlist too, \"Join the bridal party waitlist\" shows instead.",
       "default": "Send a bridal party request"
+    },
+    "ctaPartyWaitlist": {
+      "group": "buttons",
+      "title": "Join the bridal party waitlist",
+      "description": "Takes the place of \"Send a bridal party request\" (on the services page and the bridal party page's sticky button) while Site Settings lists Bridal party under services on waitlist.",
+      "default": "Join the bridal party waitlist"
     },
     "ctaTailoringOpen": {
       "group": "sticky",
@@ -493,6 +499,13 @@
       "title": "Bridal party: text",
       "long": true,
       "default": "Bridesmaids, mothers, flower girls: one point of contact, one pickup day. Open now, separate from the bridal waitlist."
+    },
+    "servicesPartyWaitlistBody": {
+      "group": "services",
+      "title": "Bridal party: text while on the waitlist",
+      "description": "Takes the place of the text above while Site Settings lists Bridal party under services on waitlist. {reopens} becomes the reopening time from Site Settings, such as \"early 2027\".",
+      "long": true,
+      "default": "Bridesmaids, mothers, flower girls: bridal party alterations reopen with bridal in {reopens}. Join the waitlist and I'll reach out in order as dates open."
     },
     "servicesHeroRegion": {
       "group": "services",

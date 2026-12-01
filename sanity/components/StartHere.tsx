@@ -13,7 +13,7 @@ const SECTIONS: { title: string; items: [string, string][] }[] = [
     title: "Everyday changes",
     items: [
       ["What the gold box on the home page says", "Site Settings, first tab (What you're taking on): write the box in your own words, or hide it. Your words also show at the top of the contact page."],
-      ["Taking bridal work or not", "Site Settings, same tab: switch the waitlist on or off, and set when bridal reopens (for example \"early 2027\"). Every button and message on the site follows it."],
+      ["Taking bridal work or not", "Site Settings, same tab: switch the waitlist on or off, pick which services are on it (Bridal, Bridal party, and so on), and set when they reopen (for example \"early 2027\"). Every button and message on the site follows it."],
       ["Taking a break from everything", "Site Settings, same tab: turn off Taking new clients at all, and say so in the gold box. The contact form becomes a waitlist."],
       ["Prices and what each service includes", "Services: one entry per service, with its price range, the note under it and the list under \"What I do\"."],
       ["Photos of your work", "Portfolio Photos: add a before and after, a caption and a category."],
