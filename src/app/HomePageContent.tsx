@@ -241,13 +241,13 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
       {/* One row of three at every width: stacked on phones it took a whole
           screen, and on desktop the long values wrapped mid-phrase. */}
       <section className="bg-ivory border-y border-blush py-4 sm:py-10 lg:py-12" aria-label={t.homeStatsRegion}>
-        <div className="max-w-5xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-6">
           {/* Phones: three short rows, figure and label side by side.
               Wider: three columns. */}
           <ul className="divide-y sm:divide-y-0 sm:grid sm:grid-cols-3 sm:divide-x divide-gold/30">
             {trustStats.map((stat, i) => (
               <li key={i} className="flex items-baseline justify-between gap-4 py-3 sm:block sm:py-0 sm:px-6 sm:text-center">
-                <p className="font-cormorant text-gold_dark text-2xl sm:text-3xl lg:text-4xl leading-tight [text-wrap:balance]">
+                <p className="font-cormorant text-gold_dark text-[1.75rem] lg:text-[2.125rem] leading-tight [text-wrap:balance]">
                   <CountUp value={stat.value} />
                 </p>
                 <p className="font-jost text-charcoal/75 text-xs tracking-[0.14em] sm:tracking-[0.18em] uppercase text-right sm:text-center sm:mt-2 [text-wrap:balance]">{stat.label}</p>
