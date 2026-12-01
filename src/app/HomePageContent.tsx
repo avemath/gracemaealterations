@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { m as motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import SanityImage from "@/components/ui/SanityImage";
 import Button from "@/components/ui/Button";
 import CTABanner from "@/components/sections/CTABanner";
@@ -20,11 +19,8 @@ import type {
   SanityPortfolioItem,
   SanityProcessStep,
 } from "@/lib/sanity.queries";
+import ProcessSteps from "@/components/sections/ProcessSteps";
 
-// Split into its own chunk so its hydration (a 472 line scroll-driven SVG
-// section well below the fold) no longer runs inside the page's main long
-// task. Still server rendered, so the HTML and SEO copy are unchanged.
-const ProcessSteps = dynamic(() => import("@/components/sections/ProcessSteps"));
 
 interface HomePageText {
   heroSectionLabel: string;

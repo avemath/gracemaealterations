@@ -2,6 +2,13 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+## A calmer "What to expect", December 2026
+
+- `change: no thread across the steps`: on computers, the sewn thread that wandered across the six steps as you scrolled read as a stray line through the headings at rest, so it is gone. The grid keeps its big numerals and hover, and each row's headings now line up (the "Bridal" note used to push one down).
+- `change: a still timeline on phones`: one running stitch with a gold knot at every step, no needle and nothing moving with the scroll.
+- `perf: lighter home page`: the section is about 140 lines instead of 540, has no scroll handler or SVG filters, and no longer needs its own script chunk.
+- `test: process.spec.ts` checks there is no drawing, six steps in one list, level headings on computers, and a still stitch through every knot on phones.
+
 ## One availability message, December 2026
 
 - `content: the gold box says what Grace is taking on`: Site Settings' "The gold box on the home page" now reads "I'm home with our new baby, so for now I'm taking everyday tailoring and small repairs only. Bridal fittings reopen in early 2027, and the waitlist is open now." It fills the home gold box and the contact page banner, replacing the two lanes ("Tailoring & repairs: booking now") that promised more than small repairs.
