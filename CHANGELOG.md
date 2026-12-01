@@ -2,6 +2,12 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+## Google review links, December 2026
+
+- `feat: "Read reviews on Google" and "Leave a review"` under the testimonials on the home page. The first opens the Google Business Profile link in Site Settings, the second the Google review link; each appears only once its link is filled in, so nothing shows today. Both wordings are in Site-wide words (home page group).
+- Links only: no star ratings, review markup or quoted reviews (Google shows no stars for a business's own reviews anyway).
+- `test`: `unit/review-links.test.mts` covers each link on its own, both, neither and no rating markup; `tests/reviews.spec.ts` checks the home page follows Site Settings and no page's structured data has ratings or reviews.
+
 ## A calmer "What to expect", December 2026
 
 - `change: no thread across the steps`: on computers, the sewn thread that wandered across the six steps as you scrolled read as a stray line through the headings at rest, so it is gone. The grid keeps its big numerals and hover, and each row's headings now line up (the "Bridal" note used to push one down).

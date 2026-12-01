@@ -12,6 +12,7 @@ import InstagramRow, { type InstagramPost } from "@/components/sections/Instagra
 import { ctas, type TextFor } from "@/lib/cta";
 import { fill } from "@/lib/text/fill";
 import TestimonialCarousel from "@/components/ui/TestimonialCarousel";
+import ReviewLinks from "@/components/ui/ReviewLinks";
 import type {
   SanityImage as SanityImageType,
   SanityService,
@@ -53,6 +54,9 @@ interface HomePageData {
     limitedNote: string;
     statusMessage: string;
     statusHidden: boolean;
+    /** Site Settings' Google links, empty until Grace fills them in. */
+    googleBusinessUrl: string;
+    googleReviewUrl: string;
   };
   heroImage: SanityImageType | null;
   trustStats: { value: string; label: string }[];
@@ -464,6 +468,7 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
           <div data-reveal
             >
             <TestimonialCarousel testimonials={testimonials} text={t} />
+            <ReviewLinks businessUrl={site.googleBusinessUrl} reviewUrl={site.googleReviewUrl} text={t} />
           </div>
         </div>
       </section>

@@ -17,7 +17,7 @@ const SECTIONS: { title: string; items: [string, string][] }[] = [
       ["Taking a break from everything", "Site Settings, same tab: turn off Taking new clients at all, and say so in the gold box. The contact form becomes a waitlist."],
       ["Prices and what each service includes", "Services: one entry per service, with its price range, the note under it and the list under \"What I do\"."],
       ["Photos of your work", "Portfolio Photos: add a before and after, a caption and a category."],
-      ["Reviews", "Testimonials. Add the dress designer, the work and the month if you can: it makes them far more believable."],
+      ["Reviews", "Testimonials. Add the dress designer, the work and the month if you can: it makes them far more believable. Once Site Settings has your Google links, \"Read reviews on Google\" and \"Leave a review\" appear under them."],
       ["After a finished garment", "Care Cards: fill in the garment and what you did, press Draft care notes, then Print the card."],
     ],
   },
