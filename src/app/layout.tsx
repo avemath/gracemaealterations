@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { draftMode } from "next/headers";
+import { VisualEditing } from "next-sanity";
+import PreviewBar from "@/components/layout/PreviewBar";
 import { Analytics } from "@vercel/analytics/react";
 import "@/styles/globals.css";
 import SiteChrome from "@/components/layout/SiteChrome";
@@ -234,6 +237,15 @@ export default async function RootLayout({
         <StickyMobileCTA limitedMode={site.limitedMode} reopensLabel={site.reopensLabel} text={ctaText} />
         <StickyDesktopCTA limitedMode={site.limitedMode} reopensLabel={site.reopensLabel} text={ctaText} />
         <Analytics />
+        {/* The Studio's "Edit on the page": outlines on every editable piece
+            of text, and a refresh as soon as a change is made. Only for the
+            person editing; visitors never load it. */}
+        {draftMode().isEnabled && (
+          <>
+            <VisualEditing />
+            <PreviewBar />
+          </>
+        )}
       </body>
     </html>
   );

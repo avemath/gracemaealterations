@@ -4,6 +4,29 @@ Everything below is in the Studio at **gracemaealterations.com/studio**. Nothing
 
 ---
 
+## The easy way to change anything: Edit on the page
+
+The Studio now opens on **Edit on the page**: the site itself, with your editing boxes beside it.
+
+1. Hover over any words on the page. An outline appears around the ones you can change.
+2. Click them. The box that holds those words opens on the right.
+3. Type. The page changes as you type, but only you can see it.
+4. Press **Publish** when it looks right. The real site updates a moment later.
+
+To change a photo, use the list beside the page: it shows every document used on the page you're looking at (Home Page, a Service, a Portfolio Photo). Open it and swap the image.
+
+You never have to know which document something lives in again. The old way (the lists on the left in **Content**) still works if you prefer it.
+
+**For Avery, once:** Edit on the page needs a Sanity token so it can show drafts. At sanity.io/manage, open the project, then API, then Tokens, and add one with **Viewer** permission. Copy it into Vercel (the site project, Settings, Environment Variables) as `SANITY_API_READ_TOKEN` for Production and Preview, then redeploy. Without it, Edit on the page says so instead of showing the site.
+
+## The gold box on the home page
+
+**Site Settings** opens on **What you're taking on**. The first box, **The gold box on the home page**, is the box under the home page heading. Write it exactly as you want it read, for example "Home with my new baby for now. Taking small tailoring jobs; bridal reopens spring 2027." The same words appear at the top of the contact page. Leave it empty and the site writes it for you from the switches below it, or turn on **Hide the gold box** to show nothing.
+
+To take a break from everything, turn off **Taking new clients at all?** and say so in the gold box. Every form then becomes a waitlist.
+
+---
+
 ## What changed on the site
 
 1. The site now says two things at once: tailoring and repairs are open today, and bridal is a waitlist for early 2027. Every button follows one of those two paths, so nobody is invited to book something you cannot take yet.
@@ -115,11 +138,11 @@ Anyone with the card can open that page, but nobody can find it any other way, a
 
 When you are ready to take bridal again, you have two choices.
 
-**The simple one, in Studio:** go to **Content, then Site Settings**, and turn **Limited availability mode** off. Clear the **Services on waitlist** list. Then tidy these three lines, which still mention the waitlist:
+**The simple one, in Studio:** go to **Site Settings**, first tab (**What you're taking on**), and turn **Some services on a waitlist** off. Clear the **Services on waitlist** list, and update **The gold box on the home page**. Then tidy these lines, which may still mention the waitlist:
 
-- Hero Booking Note
-- Availability Note
-- Short availability line shown under hero and on contact page
+- Gold box wording when everything is open
+- Longer availability note
+- Availability line on the contact page (on the Business details tab)
 
 **The faster one:** ask me to run `npm run availability:open` from the site folder. That flips the switch and rewrites all three lines back to normal wording in one go, including the two frequently asked questions about bridal reopening. Running `npm run availability:limited` puts it back the way it is now.
 

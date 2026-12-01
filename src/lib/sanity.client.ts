@@ -52,6 +52,41 @@ function getFixtureClient(): SanityClient | null {
 
 export let sanityClient: SanityClient | null = getSanityClient();
 
+/**
+ * Fields whose words the site compares or looks up rather than shows, so the
+ * invisible edit links click-to-edit adds to text must stay off them.
+ */
+const NOT_EDIT_LINKED = new Set(["waitlistServices", "source", "bustleStyle", "bustleTrain", "type", "code", "published"]);
+
+/**
+ * Click-to-edit (the Studio's "Edit on the page"): the same reads, but of
+ * drafts as well as published content, never cached, and with every piece of
+ * text carrying an invisible link back to its field in the Studio, so clicking
+ * it opens that field. Only ever used while the Studio has turned draft mode
+ * on for the person editing; visitors never get it. Null when the server
+ * has no SANITY_API_READ_TOKEN (needed to read drafts) or when tests run on
+ * fixtures.
+ */
+export function getPreviewClient(): SanityClient | null {
+  const token = process.env.SANITY_API_READ_TOKEN;
+  if (!token || !sanityClient || process.env.SANITY_FIXTURES) return null;
+  return sanityClient.withConfig({
+    token,
+    useCdn: false,
+    perspective: "previewDrafts",
+    stega: {
+      enabled: true,
+      studioUrl: "/studio",
+      filter: (props) => {
+        const end = props.sourcePath.at(-1);
+        if (typeof end === "string" && NOT_EDIT_LINKED.has(end)) return false;
+        if (props.sourcePath.some((part) => typeof part === "string" && NOT_EDIT_LINKED.has(part))) return false;
+        return props.filterDefault(props);
+      },
+    },
+  });
+}
+
 /** Unit tests only: swap in a mocked client (null for "no project configured"). */
 export function setSanityClientForTests(client: Pick<SanityClient, "fetch"> | null) {
   sanityClient = client as SanityClient | null;
