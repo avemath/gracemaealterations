@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import { urlFor } from "@/lib/sanity.image";
 import { sanityLoader } from "@/lib/sanity.loader";
@@ -25,6 +25,8 @@ export interface SliderProps {
 // The slider is at most about 620px wide beside the text on desktop.
 const SLIDER_SIZES = "(min-width: 1024px) 620px, 66vw";
 const SLIDER_QUALITY = 70;
+/** The ease used when the handle moves to a spot rather than following a drag. */
+const GLIDE = "motion-safe:transition-[clip-path,left] motion-safe:duration-300 motion-safe:ease-out";
 
 function getSrc(img: SanityImageType): string | null {
   try { return urlFor(img).fit("max").url(); }
@@ -44,8 +46,11 @@ export default function BeforeAfterSliderView({
 }: SliderProps) {
   const [position, setPosition] = useState(50);
   const [active, setActive] = useState(false);
+  /** Eases to the new spot (a tap, a click, a key) instead of jumping; off while dragging. */
+  const [glide, setGlide] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
+  /** The pointer that went down, and whether it has turned into a sideways drag. */
+  const press = useRef<{ id: number; x: number; y: number; dragging: boolean } | null>(null);
 
   const clamp = (v: number) => Math.min(96, Math.max(4, v));
 
@@ -55,18 +60,58 @@ export default function BeforeAfterSliderView({
     setPosition(clamp(((clientX - left) / width) * 100));
   }, []);
 
-  useEffect(() => {
-    const onMove = (e: MouseEvent) => { if (dragging.current) updatePos(e.clientX); };
-    const onUp = () => { dragging.current = false; setActive(false); };
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("mouseup", onUp);
-    return () => {
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("mouseup", onUp);
-    };
-  }, [updatePos]);
+  // A finger only moves the slider once it is clearly going sideways, so
+  // scrolling the page past the photo never yanks the handle. A tap glides
+  // the handle to that spot. A mouse drags straight away.
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const mouse = e.pointerType === "mouse";
+    press.current = { id: e.pointerId, x: e.clientX, y: e.clientY, dragging: mouse };
+    if (mouse) {
+      e.preventDefault();
+      containerRef.current?.setPointerCapture(e.pointerId);
+      setActive(true);
+      setGlide(true);
+      updatePos(e.clientX);
+    }
+  };
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    const p = press.current;
+    if (!p || p.id !== e.pointerId) return;
+    if (!p.dragging) {
+      const dx = Math.abs(e.clientX - p.x);
+      const dy = Math.abs(e.clientY - p.y);
+      if (dy > 10 && dy > dx) {
+        press.current = null;
+        return;
+      }
+      if (dx < 6 || dx < dy) return;
+      p.dragging = true;
+      containerRef.current?.setPointerCapture(e.pointerId);
+      setActive(true);
+    }
+    setGlide(false);
+    updatePos(e.clientX);
+  };
+
+  const onPointerUp = (e: React.PointerEvent) => {
+    const p = press.current;
+    press.current = null;
+    setActive(false);
+    if (p && p.id === e.pointerId && !p.dragging) {
+      setGlide(true);
+      updatePos(e.clientX);
+    }
+  };
+
+  const onPointerCancel = () => {
+    press.current = null;
+    setActive(false);
+  };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
+    setGlide(true);
     const keys: Record<string, () => void> = {
       ArrowLeft: () => setPosition((p) => clamp(p - 5)),
       ArrowRight: () => setPosition((p) => clamp(p + 5)),
@@ -94,19 +139,14 @@ export default function BeforeAfterSliderView({
 
       <div
         ref={containerRef}
-        // touch-pan-y: the page still scrolls up and down, and sideways drags
-        // move the slider (React touch handlers are passive, so preventDefault
-        // can't stop the scroll).
+        // touch-pan-y: the page still scrolls up and down (the browser then
+        // cancels the pointer), and sideways drags move the slider.
         className="relative overflow-hidden select-none touch-pan-y"
         style={{ paddingBottom: "133.33%", cursor: active ? "grabbing" : "ew-resize" }}
-        onMouseDown={(e) => {
-          e.preventDefault();
-          dragging.current = true;
-          setActive(true);
-          updatePos(e.clientX);
-        }}
-        onTouchStart={(e) => updatePos(e.touches[0].clientX)}
-        onTouchMove={(e) => updatePos(e.touches[0].clientX)}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerCancel}
       >
         {/* ── AFTER layer (full width, underneath) ─────────────── */}
         <div className="absolute inset-0 pointer-events-none">
@@ -135,7 +175,7 @@ export default function BeforeAfterSliderView({
 
         {/* ── BEFORE layer (clipped from the right) ────────────── */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className={`absolute inset-0 pointer-events-none ${glide ? GLIDE : ""}`}
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         >
           {beforeSrc ? (
@@ -163,7 +203,7 @@ export default function BeforeAfterSliderView({
 
         {/* ── DIVIDER LINE ─────────────────────────────────────── */}
         <div
-          className="absolute inset-y-0 z-10 flex flex-col items-center pointer-events-none"
+          className={`absolute inset-y-0 z-10 flex flex-col items-center pointer-events-none ${glide ? GLIDE : ""}`}
           style={{ left: `${position}%`, transform: "translateX(-50%)" }}
           aria-hidden="true"
         >
@@ -172,7 +212,7 @@ export default function BeforeAfterSliderView({
 
         {/* ── DRAG HANDLE ──────────────────────────────────────── */}
         <div
-          className="absolute top-1/2 z-20 -translate-y-1/2 -translate-x-1/2"
+          className={`absolute top-1/2 z-20 -translate-y-1/2 -translate-x-1/2 ${glide ? GLIDE : ""}`}
           style={{ left: `${position}%` }}
           role="slider"
           aria-label={text.sliderName}

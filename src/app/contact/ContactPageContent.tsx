@@ -260,6 +260,8 @@ export default function ContactPageContent({
   const [photoCheckIncluded, setPhotoCheckIncluded] = useState(false);
   const startedRef = useRef(false);
   const formRef = useRef<HTMLDivElement>(null);
+  /** The form itself (step 2), under the three cards. */
+  const stepRef = useRef<HTMLDivElement>(null);
 
   // /contact?service=bridal preselects a card. Read on mount so the page stays
   // statically rendered.
@@ -310,10 +312,21 @@ export default function ContactPageContent({
 
   // ── Handlers ─────────────────────────────────────────────────────────────
 
+  // Choosing a card only scrolls if the form it opens would otherwise start
+  // low on the screen, and then just far enough to show its first fields.
+  // Switching cards once the form is in view leaves the page where it is.
   const chooseBranch = (id: Branch) => {
     setBranch(id);
     setStatus("idle");
-    window.setTimeout(() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    window.setTimeout(() => {
+      const el = stepRef.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      if (top < window.innerHeight * 0.7) return;
+      const header = document.querySelector("header")?.getBoundingClientRect().bottom ?? 72;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollBy({ top: top - header - 24, behavior: reduced ? "auto" : "smooth" });
+    }, 60);
   };
 
   const handleChange = (
@@ -584,8 +597,12 @@ export default function ContactPageContent({
                   {/* Step 2 */}
                   <AnimatePresence initial={false}>
                     {branch && (
+                      // One form for every card: switching cards changes its
+                      // fields in place, rather than fading a second form in
+                      // under the first and jumping when the old one leaves.
                       <motion.div
-                        key={branch}
+                        key="form"
+                        ref={stepRef}
                         initial={{ opacity: 0, y: -8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}

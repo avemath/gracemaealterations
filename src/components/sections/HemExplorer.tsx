@@ -285,11 +285,12 @@ function ChipGroup<T extends string>({
       <legend id={`${name}-legend`} className="font-jost font-medium text-charcoal text-xs tracking-[0.22em] uppercase mb-2 lg:mb-3">
         {legend}
       </legend>
-      <div className="flex flex-wrap gap-2">
+      {/* Phones: even columns, so a wrapped row never leaves one chip on its own. */}
+      <div className={`grid gap-2 sm:flex sm:flex-wrap ${options.length === 4 ? "grid-cols-2" : "grid-cols-3"}`}>
         {options.map(({ id, label }) => (
           <label
             key={id}
-            className={`cursor-pointer select-none border px-3 lg:px-4 py-2 min-h-[44px] inline-flex items-center font-jost text-sm transition-colors duration-200 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold_ink ${
+            className={`cursor-pointer select-none border px-3 lg:px-4 py-2 min-h-[44px] inline-flex items-center justify-center font-jost text-sm transition-colors duration-200 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold_ink ${
               value === id ? "border-charcoal bg-charcoal text-ivory" : "border-charcoal/25 text-charcoal hover:border-charcoal/60"
             }`}
           >

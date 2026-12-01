@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { m as motion } from "framer-motion";
 
 interface AccordionItem {
@@ -21,6 +21,12 @@ function AccordionSingle({
 }: AccordionItem & { isOpen: boolean; onToggle: () => void; id: string }) {
   const panelId = `${id}-panel`;
   const triggerId = `${id}-trigger`;
+  // Hidden only once it has finished closing, so closing slides shut like
+  // opening does instead of snapping (and the page below doesn't jump).
+  const [gone, setGone] = useState(!isOpen);
+  useEffect(() => {
+    if (isOpen) setGone(false);
+  }, [isOpen]);
 
   return (
     <div className="border-b border-blush">
@@ -55,10 +61,11 @@ function AccordionSingle({
         id={panelId}
         role="region"
         aria-labelledby={triggerId}
-        hidden={!isOpen}
+        hidden={gone && !isOpen}
         initial={false}
         animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
-        transition={{ duration: 0.35, ease: "easeInOut" }}
+        transition={{ duration: 0.32, ease: [0.4, 0, 0.2, 1] }}
+        onAnimationComplete={() => !isOpen && setGone(true)}
         className="overflow-hidden"
       >
         <p className="font-jost text-charcoal/75 text-sm leading-[1.65] pb-5 pr-8 max-w-[65ch]">

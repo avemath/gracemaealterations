@@ -2,6 +2,23 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+## Smoother tools, December 2026
+
+- `fix: the bustle explorer no longer feels clunky`:
+  - The drawing and its controls sit side by side on computers, so picking a style no longer means scrolling away from the drawing to watch it change. On phones the controls sit right under the drawing: the bustle button and slider first, the styles in one row that scrolls sideways, and the three train lengths in even columns.
+  - Nothing snaps back any more. A new style lets the current one down, swaps while the train is on the floor (where every style looks the same), then bustles the new one. A new train length grows or shrinks the train in place before it lifts again. Bustling takes about 2 seconds instead of 3, letting down about 1.
+  - The button names where the train is headed, so pressing it halfway turns the train round instead of offering the same thing twice. The slider shows Ceremony and Reception at its two ends.
+  - The step caption sits under the drawing instead of over it, so a cathedral train is never hidden, and it holds its height so the page doesn't jump as the words change.
+  - Phones: Back and Side pan across one drawing instead of cutting, the switch moved to the empty top right corner (it used to sit on the dress form's head), the second gold button on the drawing is gone, and picking something below brings the drawing back into view if it had scrolled under the header.
+  - The notes and choices no longer redraw on every frame of the animation, only the drawing does.
+- `fix: before and after slider`: scrolling the page past it on a phone no longer drags the handle to wherever the finger landed. A finger moves it once it's clearly going sideways; a tap, click or arrow key glides it there.
+- `fix: testimonials`: the box is as tall as the longest quote, so changing quotes never moves the page, and the old quote slides out while the new one slides in (about twice as quick).
+- `fix: portfolio lightbox`: shows the whole photo at its own shape (portrait gowns were cropped to a landscape box), swipes sideways to the next photo and down to close on phones, and slides in from the side you're heading.
+- `fix: contact form`: switching between Tailoring, Bridal and Bridal party changes the form in place instead of briefly stacking two forms, and choosing a card only scrolls when the form would otherwise start low on the screen.
+- `fix: FAQ`: answers slide shut the way they slide open, instead of snapping closed.
+- `fix: trouser hem explorer`: on phones the choices sit in even columns, so "Full break" no longer wraps onto a line of its own.
+- `test: smooth.spec.ts` covers the bustle sequence, the phone scroll-back, the slider ignoring vertical scrolls, and the testimonial height.
+
 ## Ready when Grace is, September 2026
 
 - `feat: "Gowns I've worked on"`: a designers and brands list on each Service, shown under that service once filled in.
