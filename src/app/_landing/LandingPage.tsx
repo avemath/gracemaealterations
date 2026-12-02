@@ -52,8 +52,9 @@ export async function LandingPage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section className="bg-ivory py-14 lg:py-20 px-6">
-        <div className="max-w-3xl mx-auto space-y-12">
+      <section className="bg-ivory py-14 lg:py-20">
+        {/* Same box and padding as the hero, so both start on one left edge. */}
+        <div className="max-w-3xl mx-auto px-6 lg:px-12 space-y-12">
           {(page.sections ?? []).map((section, i) => (
             <div key={i}>
               <h2 className="font-cormorant italic text-charcoal text-[clamp(1.5rem,2.5vw,2rem)] leading-[1.1] mb-4">

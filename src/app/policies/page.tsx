@@ -42,8 +42,8 @@ export default async function PoliciesPage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-14 lg:py-20 px-6" aria-label={text.policiesDetailsRegion}>
-        <div className="max-w-3xl mx-auto">
+      <section className="bg-ivory py-14 lg:py-20" aria-label={text.policiesDetailsRegion}>
+        <div className="max-w-3xl mx-auto px-6 lg:px-12">
           {sections.length === 0 ? (
             <p className="font-jost text-charcoal/75 text-base leading-[1.65]">
               {emptyBefore}

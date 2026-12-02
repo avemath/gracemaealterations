@@ -693,6 +693,50 @@
   "typicalPoints": "2 to 5 points"
  },
  {
+  "_id": "careCard-fixture",
+  "_type": "careCard",
+  "code": "fixturecard01",
+  "active": true,
+  "garment": "Wedding gown",
+  "fabric": "Satin with a lace overlay",
+  "workDone": "Hem shortened, bodice taken in, three-point American bustle added.",
+  "completedOn": "2026-10-03",
+  "careNotes": [
+   {
+    "_key": "n1",
+    "_type": "careSection",
+    "heading": "Storing it",
+    "body": "Test care note: hang it in a breathable bag, out of sunlight."
+   },
+   {
+    "_key": "n2",
+    "_type": "careSection",
+    "heading": "Cleaning",
+    "body": "Test care note: ask a cleaner who handles bridal fabrics."
+   }
+  ],
+  "beforeImage": {
+   "_type": "image",
+   "asset": {
+    "_ref": "image-017ddab96524fb341ed09b48a15622755f6b1608-1170x1121-jpg",
+    "_type": "reference"
+   },
+   "alt": "Test before photo"
+  },
+  "afterImage": {
+   "_type": "image",
+   "asset": {
+    "_ref": "image-7bfa1dc2b82a9c01a77bec1a109dbd430cad91ac-1170x1544-jpg",
+    "_type": "reference"
+   },
+   "alt": "Test after photo"
+  },
+  "bustleStyle": "american",
+  "bustleTrain": "chapel",
+  "bustlePoints": 3,
+  "bustleSteps": "Find the ribbon loops under the train.\nLift each loop to the hook above it.\nFluff the skirt so the folds fall evenly."
+ },
+ {
   "_createdAt": "2026-04-11T04:44:27Z",
   "_id": "contactPage",
   "_rev": "Ztihj8evCSR8pf2MDOOBux",
@@ -7495,9 +7539,9 @@
  {
   "_createdAt": "2026-04-13T21:41:26Z",
   "_id": "service-custom",
-  "_rev": "WP34EP7s411DxxwFs9vURQ",
+  "_rev": "ng6ah6V6TR0qM868NpISbH",
   "_type": "service",
-  "_updatedAt": "2026-09-28T14:16:39Z",
+  "_updatedAt": "2026-12-01T23:20:25Z",
   "cardImage": {
    "_type": "image",
    "alt": "Gold embroidery on velvet with embroidery scissors",
@@ -7531,8 +7575,6 @@
    "Costume construction and alterations",
    "Patch and structural repair",
    "Lining replacement",
-   "Mother-of-the-bride and special occasion alterations",
-   "Bridesmaid dress alterations",
    "Heirloom garment preservation"
   ],
   "shortDescription": "Vintage restoration, costume construction, and garments that need more than a simple hem. I take on the complicated work.",

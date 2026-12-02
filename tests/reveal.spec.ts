@@ -40,18 +40,23 @@ test.describe("scroll reveals", () => {
     await page.goto("/portfolio");
     await hydrated(page, "header a");
 
-    // Stands in for a portfolio grid with many photos in one column.
-    await page.evaluate(() => {
-      const el = document.createElement("div");
-      el.id = "tall-reveal";
-      el.setAttribute("data-reveal", "");
-      el.style.height = "20000px";
-      document.querySelector("main")!.append(el);
-    });
+    // Stands in for a portfolio grid with many photos in one column. Under a
+    // loaded test run the page can re-render after this is added and drop it,
+    // so it is put back on each try.
     const tall = page.locator("#tall-reveal");
-    await tall.scrollIntoViewIfNeeded();
-    await page.mouse.wheel(0, 600);
-    await expect(tall).toHaveClass(/is-visible/);
+    await expect(async () => {
+      await page.evaluate(() => {
+        if (document.getElementById("tall-reveal")) return;
+        const el = document.createElement("div");
+        el.id = "tall-reveal";
+        el.setAttribute("data-reveal", "");
+        el.style.height = "20000px";
+        document.querySelector("main")!.append(el);
+      });
+      await tall.scrollIntoViewIfNeeded({ timeout: 2000 });
+      await page.mouse.wheel(0, 600);
+      await expect(tall).toHaveClass(/is-visible/, { timeout: 2000 });
+    }).toPass({ timeout: 30_000 });
   });
 
   test("elements mounted after load are revealed too (portfolio filter)", async ({ page }) => {

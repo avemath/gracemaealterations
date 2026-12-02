@@ -81,15 +81,10 @@
   }
 
   /* Eyebrow label. gold_ink on light surfaces; add text-gold on dark ones. */
+  /* 12px everywhere: 11px tracked capitals were hard to read on phones. */
   .section-label {
     @apply font-jost font-medium text-gold_ink tracking-[0.22em] uppercase;
-    font-size: 0.6875rem;
-  }
-
-  @screen lg {
-    .section-label {
-      font-size: 0.75rem;
-    }
+    font-size: 0.75rem;
   }
 
   /* Buttons — subtle lift + shadow on hover */

@@ -233,21 +233,17 @@
       "title": "Guides column: heading",
       "default": "Guides"
     },
-    "footerPoliciesHeading": {
-      "group": "footer",
-      "title": "Last column: heading (policies published)",
-      "default": "Policies"
-    },
     "footerElsewhereHeading": {
       "group": "footer",
-      "title": "Last column: heading (no policies yet)",
-      "description": "Used until the Policies page is published.",
+      "title": "Last column: heading (Instagram and Google)",
+      "description": "Heads the footer column with Instagram and, once it's set, the Google review link.",
       "default": "Elsewhere"
     },
     "footerPoliciesLink": {
       "group": "footer",
       "title": "Link to the policies page",
-      "default": "Policies"
+      "default": "Policies",
+      "description": "In the row of links at the very bottom of the footer, once the Policies page is published."
     },
     "footerReview": {
       "group": "footer",

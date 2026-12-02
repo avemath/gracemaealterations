@@ -155,7 +155,7 @@ export default function ServicesPageContent({
               <div data-reveal
             >
                 <p
-                  className="font-cormorant text-gold_ink/25 font-light leading-none mb-3"
+                  className="font-cormorant text-gold_ink/25 leading-none mb-3"
                   style={{ fontSize: "5rem" }}
                   aria-hidden="true"
                   data-numeral={`0${i + 1}`}
