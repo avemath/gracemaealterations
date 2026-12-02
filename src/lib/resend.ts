@@ -8,8 +8,16 @@ export function getResend() {
   return new Resend(key);
 }
 
+/** Where requests are delivered: Grace's own inbox. Never shown to clients. */
 export const CONTACT_EMAIL =
   process.env.CONTACT_EMAIL ?? "inquiries@gracemaealterations.com";
+
+/**
+ * The address clients see and reply to: the one on the website. It forwards
+ * to Grace, so her personal inbox is never handed out. Site Settings' Email
+ * wins when it's filled in.
+ */
+export const PUBLIC_EMAIL = "inquiries@gracemaealterations.com";
 
 export const FROM_EMAIL =
   process.env.FROM_EMAIL ?? "hello@gracemaealterations.com";
