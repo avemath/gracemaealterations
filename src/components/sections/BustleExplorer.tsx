@@ -571,7 +571,7 @@ function Scrubber({
           onChange={(e) => onScrub(Number(e.target.value) / 100)}
           className="block w-full accent-[#7A5F1E] h-8 cursor-pointer touch-pan-y"
         />
-        <span aria-hidden="true" className="flex justify-between font-jost text-[0.6rem] tracking-[0.16em] uppercase text-charcoal/60 -mt-0.5">
+        <span aria-hidden="true" className="flex justify-between gap-3 font-jost text-[0.6875rem] leading-none tracking-[0.08em] uppercase text-charcoal/75 mt-0.5">
           <span>{text.bustleStageCeremony}</span>
           <span>{text.bustleStageReception}</span>
         </span>
