@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { draftMode } from "next/headers";
 import { stegaClean } from "@sanity/client/stega";
-import { VisualEditing } from "next-sanity";
-import PreviewBar from "@/components/layout/PreviewBar";
+import DraftTools from "@/components/layout/DraftTools";
 import { Analytics } from "@vercel/analytics/react";
 import "@/styles/globals.css";
 import SiteChrome from "@/components/layout/SiteChrome";
@@ -249,12 +248,8 @@ export default async function RootLayout({
         {/* The Studio's "Edit on the page": outlines on every editable piece
             of text, and a refresh as soon as a change is made. Only for the
             person editing; visitors never load it. */}
-        {draftMode().isEnabled && (
-          <>
-            <VisualEditing />
-            <PreviewBar />
-          </>
-        )}
+        {/* Its code loads only in draft mode (see DraftTools). */}
+        {draftMode().isEnabled && <DraftTools />}
       </body>
     </html>
   );

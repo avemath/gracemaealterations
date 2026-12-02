@@ -1,4 +1,7 @@
-import { createDataAttribute } from "next-sanity";
+// next-sanity re-exports this same function, but importing next-sanity's main
+// entry from a server file put its live-preview client code (about 58 KB
+// compressed) on every visitor's page.
+import { createDataAttribute } from "@sanity/visual-editing/create-data-attribute";
 
 /**
  * Click-to-edit for photos. Every image the queries return carries `_edit`:

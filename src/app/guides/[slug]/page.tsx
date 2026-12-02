@@ -106,6 +106,9 @@ export default async function GuidePage({ params }: { params: { slug: string } }
         headline: guide.title,
         description: guide.summary,
         mainEntityOfPage: `${SITE_URL}/guides/${guide.slug}`,
+        // Google recommends an image for articles; each guide has its own
+        // share card.
+        image: `${SITE_URL}/guides/${guide.slug}/opengraph-image`,
         ...(guide._createdAt && { datePublished: guide._createdAt }),
         dateModified: guide._updatedAt,
         author: { "@type": "Person", name: "Grace Mae" },
