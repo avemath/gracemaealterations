@@ -72,6 +72,8 @@ To take a break from everything, turn off **Taking new clients at all?** and say
 
 ## Only you can do these
 
+**Start here** in the Studio now opens with **Still to fill in**: a short list of the optional things that are still empty (photos, designers you've worked on, your Google links), each one a link straight to its box. Once you fill one in and press Publish, it drops off the list by itself. It also tells you if the About page's second photo is too small to look sharp.
+
 In rough order of how much they help.
 
 ### 1. Set up your Google Business Profile

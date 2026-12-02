@@ -1,4 +1,5 @@
 import { Box, Card, Heading, Stack, Text } from "@sanity/ui";
+import { StillToFill } from "./StillToFill";
 
 const SECTIONS: { title: string; items: [string, string][] }[] = [
   {
@@ -51,6 +52,7 @@ export function StartHere() {
           <Heading size={3}>Start here</Heading>
           <Text muted>Where to change each part of the site.</Text>
         </Stack>
+        <StillToFill />
         {SECTIONS.map((section) => (
           <Stack key={section.title} space={3}>
             <Heading as="h2" size={1}>
