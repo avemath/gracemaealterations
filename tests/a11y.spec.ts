@@ -44,6 +44,22 @@ async function expectNoBlocking(page: Page, testInfo: TestInfo, label: string, i
   expect(blocking, `${testInfo.project.name} ${label}\n  ${detail}`).toEqual([]);
 }
 
+/**
+ * Waits until everything the animation library is fading (inline opacity)
+ * inside `root` has landed. Reduced motion still fades opacity, and a slow CI
+ * runner scanned the menu mid-fade, where blended colours fail contrast.
+ * Elements that are see-through on purpose (a disabled arrow) aren't inline.
+ */
+async function settled(page: Page, root: string) {
+  await page.waitForFunction((sel) => {
+    const el = document.querySelector(sel);
+    if (!el) return false;
+    return [el, ...el.querySelectorAll('[style*="opacity"]')].every(
+      (node) => !(node as HTMLElement).style.opacity || parseFloat((node as HTMLElement).style.opacity) === 1
+    );
+  }, root);
+}
+
 for (const route of ROUTES) {
   test(`axe: ${route}`, async ({ page }, testInfo) => {
     const response = await page.goto(route);
@@ -74,11 +90,7 @@ test("axe: the mobile menu, open", async ({ page }, testInfo) => {
   await expect(page.locator("#mobile-menu")).toBeVisible();
   // Reduced motion still fades opacity in, and a slow CI runner caught the
   // menu mid-fade (blended colours fail contrast). Wait until it has landed.
-  await page.waitForFunction(() =>
-    [document.getElementById("mobile-menu"), ...document.querySelectorAll("#mobile-menu *")].every(
-      (el) => !el || parseFloat(getComputedStyle(el as Element).opacity) === 1
-    )
-  );
+  await settled(page, "#mobile-menu");
   await expectNoBlocking(page, testInfo, "mobile menu");
 });
 
@@ -98,11 +110,6 @@ test("axe: the portfolio lightbox, open", async ({ page }, testInfo) => {
   await hydrated(page, '[role="button"][aria-label^="View "]');
   await page.locator('[role="button"][aria-label^="View "]').first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
-  // Same as the menu: wait for the fade to land before checking colours.
-  await page.waitForFunction(() =>
-    [...document.querySelectorAll('[role="dialog"], [role="dialog"] *')].every(
-      (el) => parseFloat(getComputedStyle(el).opacity) === 1
-    )
-  );
+  await settled(page, '[role="dialog"]');
   await expectNoBlocking(page, testInfo, "lightbox", '[role="dialog"]');
 });
