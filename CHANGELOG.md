@@ -2,6 +2,11 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+
+## Thank-you wording, December 2026
+
+- `fix: contact thank-you`: says the message "has been sent" rather than "received", and no longer repeats "I read every message myself and reply as soon as I can", which already shows underneath from Site Settings. The live wording is the Contact Page's "Success State: Message (normal booking)" in the Studio.
+
 ## Next.js 16, React 19 and Sanity 6, December 2026
 
 - `chore: major upgrades`: next 14.2.35 to 16.4.6, react and react-dom 18 to 19.3.1, sanity and @sanity/vision 3.99 to 6.26, next-sanity 9 to 13.5, @sanity/visual-editing 2 to 6.2, @sanity/client 7 to 8.17, @sanity/ui 2 to 4, @portabletext/react 3 to 8, @sanity/image-url 1 to 2, eslint 8 to 9 and eslint-config-next 14 to 16. The lockfile was regenerated (npm could not move the old Sanity 3 tree). An `overrides` entry keeps next-sanity on the same @sanity/client as everything else, which its peer range (^8.11) allows.

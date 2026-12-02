@@ -412,7 +412,7 @@ export const CONTACT_TEXT = {
     "Fill out the form below to join my waitlist. I'll reach out as soon as a spot opens up.",
   successHeading: "Thank you.",
   successMessage:
-    "Your message has been received. Check your inbox: I've sent a confirmation with next steps. I read every message myself and reply as soon as I can.",
+    "Your message has been sent. Check your inbox for a confirmation with next steps.",
   waitlistSuccessMessage: "You're on my waitlist. I'll reach out as soon as a spot opens up.",
 };
 
