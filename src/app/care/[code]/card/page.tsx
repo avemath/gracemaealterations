@@ -22,7 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * code for this garment's care page. Printing hides everything else on the
  * page, and a dashed line marks where to trim.
  */
-export default async function CareCardPrint({ params }: { params: { code: string } }) {
+export default async function CareCardPrint(props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const [card, text] = await Promise.all([getCareCard(params.code), getText("forms")]);
   if (!card) notFound();
   const garment = { garment: card.garment };

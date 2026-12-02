@@ -15,11 +15,8 @@ export async function generateStaticParams() {
   return items.map((item) => ({ slug: item.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const item = await getCaseStudy(params.slug);
   if (!item) return {};
   return pageMetadata({
@@ -30,7 +27,8 @@ export async function generateMetadata({
   });
 }
 
-export default async function CaseStudyPage({ params }: { params: { slug: string } }) {
+export default async function CaseStudyPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const [item, text] = await Promise.all([getCaseStudy(params.slug), getText("site")]);
   if (!item) notFound();
 

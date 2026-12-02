@@ -35,7 +35,7 @@ export function StillToFill() {
   if (!items || items.length === 0) return null;
 
   return (
-    <Stack space={3}>
+    <Stack gap={3}>
       <Heading as="h2" size={1}>
         Still to fill in
       </Heading>
@@ -46,7 +46,7 @@ export function StillToFill() {
         <Card key={item.key} padding={3} radius={2} border tone="caution">
           <IntentLink intent="edit" params={{ id: item.id, type: item.type, path: item.path }} style={{ textDecoration: "none", color: "inherit" }}>
             <Flex justify="space-between" align="center" gap={3}>
-              <Stack space={2}>
+              <Stack gap={2}>
                 <Text weight="semibold">{item.title}</Text>
                 <Text size={1} muted>
                   {item.why}

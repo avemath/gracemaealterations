@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "images:prepare": "node scripts/prepare-images.mjs",
     "images:upload": "node scripts/upload-images.mjs",
     "images": "npm run images:prepare && npm run images:upload",
@@ -26,37 +26,42 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.129.0",
-    "@portabletext/react": "^3.2.4",
-    "@sanity/client": "^7.27.0",
-    "@sanity/image-url": "^1.2.0",
-    "@sanity/ui": "^2.16.29",
-    "@sanity/vision": "^3.99.0",
-    "@sanity/visual-editing": "^2.15.4",
+    "@portabletext/react": "^8.0.2",
+    "@sanity/client": "^8.17.0",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/ui": "^4.4.14",
+    "@sanity/vision": "^6.26.0",
+    "@sanity/visual-editing": "^6.2.1",
     "@vercel/analytics": "^2.0.1",
     "framer-motion": "^12.38.0",
     "groq-js": "^1.29.0",
-    "next": "14.2.35",
-    "next-sanity": "^9.12.3",
+    "next": "16.4.6",
+    "next-sanity": "^13.5.1",
     "qrcode": "^1.5.4",
-    "react": "^18",
-    "react-dom": "^18",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "resend": "^6.10.0",
-    "sanity": "^3.99.0",
-    "styled-components": "^6.4.0"
+    "sanity": "^6.26.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.63.0",
     "@types/node": "^20",
     "@types/qrcode": "^1.5.6",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.35",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
     "postcss": "^8",
     "sharp": "^0.35.4",
     "tailwindcss": "^3.4.1",
     "tsx": "^4.23.15",
     "typescript": "^5"
+  },
+  "overrides": {
+    "next-sanity": {
+      "@sanity/client": "$@sanity/client"
+    }
   }
 }

@@ -265,7 +265,7 @@ async function safeFetch<T>(query: string, params: Record<string, unknown> = {})
 async function inDraftMode(): Promise<boolean> {
   try {
     const { draftMode } = await import("next/headers");
-    return draftMode().isEnabled;
+    return (await draftMode()).isEnabled;
   } catch {
     return false;
   }

@@ -19,7 +19,7 @@ const FOCUSABLE =
 export function useFocusTrap<T extends HTMLElement>(
   active: boolean,
   onClose: () => void,
-  alsoInclude?: React.RefObject<HTMLElement>
+  alsoInclude?: React.RefObject<HTMLElement | null>
 ) {
   const containerRef = useRef<T>(null);
   const returnFocusTo = useRef<HTMLElement | null>(null);

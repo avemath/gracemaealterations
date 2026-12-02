@@ -17,7 +17,7 @@ export function CareCodeInput(props: StringInputProps) {
 
   return (
     <Card padding={3} radius={2} border>
-      <Stack space={3}>
+      <Stack gap={3}>
         <Text size={1} muted style={{ wordBreak: "break-all" }}>
           {url}
         </Text>
