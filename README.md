@@ -1,16 +1,16 @@
 # Grace Mae Alterations
 
-Marketing website for Grace Mae Alterations - a bridal and clothing alterations business based in Pittsburgh, PA. Built with Next.js 14 and Sanity CMS, deployed on Vercel.
+Marketing website for Grace Mae Alterations - a bridal and clothing alterations business based in Pittsburgh, PA. Built with Next.js 16 and Sanity CMS, deployed on Vercel.
 
 ## Tech Stack
 
 | Layer | Technology |
 |---|---|
-| Framework | Next.js 14 (App Router) |
+| Framework | Next.js 16 (App Router, Turbopack), React 19 |
 | Language | TypeScript |
 | Styling | Tailwind CSS, styled-components |
 | Animation | Framer Motion |
-| CMS | Sanity v3 (embedded Studio at `/studio`) |
+| CMS | Sanity v6 (embedded Studio at `/studio`) |
 | Email | Resend |
 | Hosting | Vercel |
 | Analytics | Vercel Analytics |
@@ -73,7 +73,7 @@ site/
 ## Setup and Installation
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 22.12+ (Sanity 6 needs it; Vercel and CI use 24 and 26)
 - A Sanity project (free at sanity.io) - optional, app runs without it
 - A Resend account for contact form emails
 
@@ -133,7 +133,7 @@ All run from `site/` and need `SANITY_API_TOKEN` in `.env.local`.
 
 **Replacing a photo that is already in Sanity:** uploads dedupe on the original
 filename, so drop the new file in, then bump that file's entry in the `VERSIONS`
-map in `scripts/upload-images.mjs` — otherwise the old asset is silently reused.
+map in `scripts/upload-images.mjs`; otherwise the old asset is silently reused.
 
 **Availability** is per service. `siteSettings.isAcceptingClients` is the older
 all-or-nothing switch and should stay on; `limitedMode` plus `waitlistServices`

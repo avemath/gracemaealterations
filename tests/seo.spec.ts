@@ -32,6 +32,20 @@ test.describe("share cards", () => {
     });
   }
 
+  test("each guide's card is drawn for that guide", async ({ request }) => {
+    // Next.js 16 passes an image's params as a Promise. Read the old way, the
+    // slug was undefined and every guide fell back to the same "Guides" card.
+    const { slugs } = await (await request.get("/api/guide-slugs")).json();
+    expect(slugs.length).toBeGreaterThan(1);
+    const cards = new Set<string>();
+    for (const slug of slugs) {
+      const res = await request.get(`/guides/${slug}/opengraph-image`);
+      expect(res.status(), slug).toBe(200);
+      cards.add((await res.body()).toString("base64"));
+    }
+    expect(cards.size).toBe(slugs.length);
+  });
+
   test("routes without a card fall back to the home one", async ({ request }) => {
     const html = await (await request.get("/guides")).text();
     expect(new URL(ogImage(html)!).pathname).toBe("/opengraph-image");
@@ -41,7 +55,8 @@ test.describe("share cards", () => {
 test("favicon, app icon and apple touch icon are linked and served", async ({ request }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "one width is enough");
   const html = await (await request.get("/")).text();
-  for (const rel of ['rel="icon" href="/favicon.ico"', 'rel="icon" href="/icon.png', 'rel="apple-touch-icon" href="/apple-icon.png']) {
+  // Next.js 16 adds a cache-busting query (/favicon.ico?favicon.<hash>.ico).
+  for (const rel of ['rel="icon" href="/favicon.ico', 'rel="icon" href="/icon.png', 'rel="apple-touch-icon" href="/apple-icon.png']) {
     expect(html).toContain(rel);
   }
   for (const path of ["/favicon.ico", "/icon.png", "/apple-icon.png"]) {

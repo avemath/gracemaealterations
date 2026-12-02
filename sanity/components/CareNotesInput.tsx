@@ -56,7 +56,7 @@ export function CareNotesInput(props: ArrayOfObjectsInputProps) {
   };
 
   return (
-    <Stack space={3}>
+    <Stack gap={3}>
       <Card padding={3} radius={2} tone="primary" border>
         <Flex align="center" gap={3} wrap="wrap">
           <Button

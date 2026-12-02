@@ -69,6 +69,8 @@ const client = createClient({ projectId, dataset, apiVersion: "2024-01-01", toke
  * renders an empty editing form even if a published version is present.
  */
 async function upsertSingleton(doc) {
+  // _type is dropped from the fields on purpose.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { _id, _type, ...fields } = doc;
   const draftId = `drafts.${_id}`;
 

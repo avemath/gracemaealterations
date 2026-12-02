@@ -4,7 +4,8 @@ import { NextResponse, type NextRequest } from "next/server";
  * An unknown guide, /guides/<slug>, gets the full "This page has come undone."
  * page in the server HTML, so it reads right without JavaScript.
  *
- * Why this is middleware: in Next.js (14 through 16) a page that calls
+ * Why this is a proxy (Next.js 16's name for middleware; it runs on Node.js):
+ * in Next.js (14 through 16) a page that calls
  * notFound() while rendering on request answers 404 with an empty error shell
  * and draws the 404 page in the browser. Only a URL that matches no route gets
  * the prerendered 404 page. So an unknown guide slug is rewritten to such a
@@ -35,7 +36,7 @@ async function loadSlugs(req: NextRequest): Promise<Set<string> | null> {
   }
 }
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const parts = req.nextUrl.pathname.split("/").filter(Boolean);
   // Only /guides/<slug> itself: not /guides, and not /guides/<slug>/opengraph-image.
   if (parts.length !== 2 || parts[0] !== "guides") return NextResponse.next();
@@ -50,7 +51,7 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  // "/guides/:slug" alone compiles to a pattern that misses /guides/<slug> in Next.js 14;
-  // :path+ matches it, and the function above keeps to exactly two segments.
+  // :path+ matches /guides/<slug> (a bare "/guides/:slug" missed it in Next.js 14),
+  // and the function above keeps to exactly two segments.
   matcher: ["/guides/:path+"],
 };

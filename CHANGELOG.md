@@ -2,6 +2,20 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+## Next.js 16, React 19 and Sanity 6, December 2026
+
+- `chore: major upgrades`: next 14.2.35 to 16.4.6, react and react-dom 18 to 19.3.1, sanity and @sanity/vision 3.99 to 6.26, next-sanity 9 to 13.5, @sanity/visual-editing 2 to 6.2, @sanity/client 7 to 8.17, @sanity/ui 2 to 4, @portabletext/react 3 to 8, @sanity/image-url 1 to 2, eslint 8 to 9 and eslint-config-next 14 to 16. The lockfile was regenerated (npm could not move the old Sanity 3 tree). An `overrides` entry keeps next-sanity on the same @sanity/client as everything else, which its peer range (^8.11) allows.
+- Code changes, following the official guides and codemods:
+  - Next 15 and 16 (`next-async-request-api`, `middleware-to-proxy`, `next-lint-to-eslint-cli`): `params` and `draftMode()` are awaited; the guide share card awaits its params (read the old way, every guide got the same "Guides" card); `src/middleware.ts` is now `src/proxy.ts` (it now runs on Node.js); `next lint` is gone, so linting is `npm run lint` (ESLint 9 flat config in `eslint.config.mjs`) and CI runs that. Builds use Turbopack.
+  - next-sanity 11: `VisualEditing` comes from `next-sanity/visual-editing`.
+  - Sanity: `structureTool` from `sanity/structure` replaces `deskTool`; @sanity/ui 4 renamed `space` to `gap`; @sanity/image-url 2 uses the named `createImageUrlBuilder`.
+  - React 19 types: `useRef(null)` is `RefObject<T | null>`.
+- New lint rules from eslint-plugin-react-hooks 7 (written for the React Compiler, which this site doesn't use) flag 24 spots in 12 components (setting state in an effect, reading refs during render). They work as they are, so the rules warn instead of failing CI for now.
+- `npm audit`: 31 (2 critical, 13 high) to 23 (no critical, 12 high). Next and React have none left; all 23 are inside Sanity's command line tools (oclif, tar, ws, js-yaml), which the site and the embedded Studio don't serve.
+- Checked by hand on a local production build against live Sanity: draft mode shows the same words as the public site with no hidden edit characters in titles, meta tags or structured data; every photo carries its edit link only in draft mode (none of that code reaches visitors); the Studio signs in, Start here and its Still to fill in list load, and Edit on the page connects, lists the page's documents and opens a field from a click on words or an uncovered photo. Portfolio grid photos sit under the "View" layer and don't open from a click, the same as before the upgrade; FOR-GRACE and Start here now say to pick those from the list.
+- Speed: React 19 and Next 16's router add about 35 KB (compressed) of JavaScript to every page (for example services 165 to 200 KB at load); nothing Sanity related was added, and the extra 38 KB file in the page is the old-browser polyfill that modern phones skip. Lighthouse mobile, `main` and this branch built and served side by side on the same machine (median of 3): home 87 to 88, services 91 to 87, portfolio 90 to 89, the timing guide 95 to 97, contact 94 to 95; accessibility and SEO 100 on both, no layout shift. Webpack (`next build --webpack`) can't build the site on React 19, so Turbopack it is.
+- `test:` each guide's share card is checked to be its own (fails with the old params read); the favicon check accepts Next 16's cache-busting query; the "script fails to load" check finds the contact page's scripts by comparing pages, since Turbopack's file names are hashes; `unit/sanity-image.test.mts` covers photo addresses.
+
 ## Dependency updates, December 2026
 
 - `chore: patch and minor updates` within the existing version ranges (`npm update` and `npm audit fix`, no `--force`): @sanity/client 7.28.0, groq-js 1.30.3, resend 6.41.0, styled-components 6.7.0, sharp 0.35.6, postcss 8.5.34, @playwright/test 1.65.2, @axe-core/playwright 4.14.1, and type packages. `npm audit` goes from 57 advisories (4 critical, 23 high) to 31 (2 critical, 13 high).

@@ -6,7 +6,7 @@ const SECTIONS: { title: string; items: [string, string][] }[] = [
     title: "The easy way: Edit on the page",
     items: [
       ["Change any words you can see", "Open Edit on the page (top left of the Studio). It shows the site. Hover over any words and they get an outline; click them and the box that holds them opens beside the page. Type, watch the page change, then press Publish."],
-      ["Change a photo", "In Edit on the page, photos work like words: hover over one and it gets an outline; click it and its photo box opens beside the page. Upload the new photo (or pick one you've used before), then press Publish."],
+      ["Change a photo", "In Edit on the page, photos work like words: hover over one and it gets an outline; click it and its photo box opens beside the page. Upload the new photo (or pick one you've used before), then press Publish. Where words sit on top of a photo, or on the Portfolio page, pick the document from Documents on this page instead."],
       ["Go to another page", "Click the site's own links inside Edit on the page, or type the address at the top of it."],
     ],
   },
@@ -47,20 +47,20 @@ const SECTIONS: { title: string; items: [string, string][] }[] = [
 export function StartHere() {
   return (
     <Box padding={4} style={{ maxWidth: 760 }}>
-      <Stack space={5}>
-        <Stack space={3}>
+      <Stack gap={5}>
+        <Stack gap={3}>
           <Heading size={3}>Start here</Heading>
           <Text muted>Where to change each part of the site.</Text>
         </Stack>
         <StillToFill />
         {SECTIONS.map((section) => (
-          <Stack key={section.title} space={3}>
+          <Stack key={section.title} gap={3}>
             <Heading as="h2" size={1}>
               {section.title}
             </Heading>
             {section.items.map(([what, where]) => (
               <Card key={what} padding={3} radius={2} border>
-                <Stack space={2}>
+                <Stack gap={2}>
                   <Text weight="semibold">{what}</Text>
                   <Text size={1} muted>
                     {where}

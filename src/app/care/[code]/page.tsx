@@ -36,7 +36,8 @@ function finishedLabel(date?: string | null) {
   return d.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 }
 
-export default async function CarePage({ params }: { params: { code: string } }) {
+export default async function CarePage(props: { params: Promise<{ code: string }> }) {
+  const params = await props.params;
   const [card, site, text] = await Promise.all([getCareCard(params.code), getMergedSite(), getText("forms")]);
   if (!card) notFound();
 

@@ -1,5 +1,5 @@
 import { defineConfig } from "sanity";
-import { deskTool } from "sanity/desk";
+import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { presentationTool, defineLocations } from "sanity/presentation";
 import { schemaTypes } from "./sanity/schemaTypes";
@@ -62,7 +62,7 @@ export default defineConfig({
         },
       },
     }),
-    deskTool({
+    structureTool({
       structure: (S) =>
         S.list()
           .title("Content")

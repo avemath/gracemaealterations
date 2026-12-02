@@ -249,7 +249,7 @@ export default async function RootLayout({
             of text, and a refresh as soon as a change is made. Only for the
             person editing; visitors never load it. */}
         {/* Its code loads only in draft mode (see DraftTools). */}
-        {draftMode().isEnabled && <DraftTools />}
+        {(await draftMode()).isEnabled && <DraftTools />}
       </body>
     </html>
   );

@@ -13,7 +13,9 @@ The Studio now opens on **Edit on the page**: the site itself, with your editing
 3. Type. The page changes as you type, but only you can see it.
 4. Press **Publish** when it looks right. The real site updates a moment later.
 
-Photos work the same way: hover over one, click it, and its photo box opens on the right. Upload the new photo (or pick one you've used before), then press **Publish**. This works for every photo on the site, including the before and after slider and the Instagram row.
+Photos work the same way: hover over one, click it, and its photo box opens on the right. Upload the new photo (or pick one you've used before), then press **Publish**. This works for photos you can see uncovered, including the before and after slider and the Instagram row. Where words sit on top of a photo (the big photo at the top of a page, the service cards on the home page), clicking opens the words instead; on the Portfolio page the photos sit under a "View" layer. For those, click the document in **Documents on this page** on the right, or open it from the lists in **Content**.
+
+**December 2026:** the Studio had a big update behind the scenes. A few buttons and menus look slightly different, but everything is in the same place and works the same way.
 
 You never have to know which document something lives in again. The old way (the lists on the left in **Content**) still works if you prefer it.
 

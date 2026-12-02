@@ -37,11 +37,8 @@ const BODY_COMPONENTS: PortableTextComponents = {
   },
 };
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const guide = await getGuide(params.slug);
   if (!guide) return {};
   return pageMetadata({
@@ -67,7 +64,8 @@ function checklistItems(body: unknown[]): ChecklistItem[] {
     });
 }
 
-export default async function GuidePage({ params }: { params: { slug: string } }) {
+export default async function GuidePage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const guide = await getGuide(params.slug);
   if (!guide) notFound();
 

@@ -53,7 +53,7 @@ test("guessed addresses go to the real pages", async ({ request }) => {
 test("each guide's structured data is a complete article with breadcrumbs", async ({ request }) => {
   for (const path of ROUTES.filter((p) => p.startsWith("/guides/"))) {
     const html = await (await request.get(path)).text();
-    const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     const nodes = blocks.flatMap((b) => b["@graph"] ?? [b]);
     const article = nodes.find((n) => n["@type"] === "Article");
     expect(article, path).toBeTruthy();
