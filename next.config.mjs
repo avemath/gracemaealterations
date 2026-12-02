@@ -8,6 +8,22 @@ const nextConfig = {
   },
   trailingSlash: false,
   poweredByHeader: false,
+  // Addresses people and crawlers guess (seen in the request logs), sent
+  // to the real pages instead of the 404.
+  async redirects() {
+    return [
+      ...["/contact-us", "/contactus", "/contact_us", "/get-in-touch"].map((source) => ({
+        source,
+        destination: "/contact",
+        permanent: true,
+      })),
+      ...["/sitemap_index.xml", "/sitemap-index.xml"].map((source) => ({
+        source,
+        destination: "/sitemap.xml",
+        permanent: true,
+      })),
+    ];
+  },
   async headers() {
     return [
       {

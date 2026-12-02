@@ -282,7 +282,7 @@ export default function HomePageContent({ data, siteText: t }: { data: HomePageD
                         image={service.cardImage}
                         fill
                         placeholderLabel="SERVICE_CARD_IMAGE"
-                        sizes="(min-width:1024px) 33vw, 100vw"
+                        sizes="(min-width:768px) 33vw, 100vw"
                         className="opacity-[0.55] group-hover:opacity-70 transition-opacity duration-500"
                         aria-hidden
                       />

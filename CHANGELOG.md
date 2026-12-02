@@ -2,6 +2,16 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+## Lighter pages and search checks, December 2026
+
+- `perf: about 60 KB less JavaScript on every page`: importing next-sanity's main entry (the click-to-edit overlay in the root layout, and `createDataAttribute` in `editAttributes.ts`) made Next ship Sanity's live-preview code to every visitor, though only the Studio's "Edit on the page" uses it. The overlay and preview note now load through `DraftTools` only in draft mode, and `createDataAttribute` comes from `@sanity/visual-editing/create-data-attribute` (now a direct dependency at the version already installed). First load JS: home 202 to 141 kB, services 196 to 134 kB, portfolio 195 to 134 kB, contact 199 to 137 kB. Lighthouse (mobile, live site) before: home 74, services 72, portfolio 78, the timing guide 89, contact 94; accessibility, best practices and SEO 100, no layout shift.
+- `perf: service card photos` on the home page ask for a third of the screen from tablet width up, where they already sit three across, instead of the full width.
+- `seo: guides' structured data has an image` (each guide's share card), which Google recommends for articles.
+- `seo: guessed addresses redirect`: /contact-us, /contactus, /contact_us and /get-in-touch go to /contact, and /sitemap_index.xml and /sitemap-index.xml to /sitemap.xml (all seen as 404s in the request logs).
+- Checked on the live site, no changes needed: every page has its own title (36 to 60 characters) and description, a self canonical and one h1; no broken internal links; no images without alt text; robots.txt and both sitemaps are right; the JSON-LD parses and validates. The "What to bring" guide's description is short (62 characters); it comes from that guide's summary in the Studio.
+- Production errors: no runtime errors in the 7 days the Vercel connector can see (the Hobby plan keeps no older runtime logs) and no 5xx responses in the last 12 hours of requests; the 404s are bots probing for WordPress and config files.
+- `test: speed-seo.spec.ts` fails if a visitor's page downloads any Sanity preview code, and checks the redirects, the guides' Article and breadcrumb data, and that every page has its own title and description, one h1, alt text on every image and no broken internal links.
+
 ## Accessibility on every page, December 2026
 
 - `test: axe on every route`: `tests/a11y.spec.ts` now scans all 16 routes (every guide, both landing pages, policies when published, a care page and its printable card, and the 404) plus the states a page load never shows: the open mobile menu, each contact form branch, the open portfolio lightbox and the scrolled header, at phone and desktop widths. Serious and critical issues fail the run.

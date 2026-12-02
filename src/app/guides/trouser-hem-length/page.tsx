@@ -55,6 +55,7 @@ export default async function TrouserHemLengthPage() {
         headline: title,
         description: summary,
         mainEntityOfPage: `${SITE_URL}${PATH}`,
+        image: `${SITE_URL}${PATH}/opengraph-image`,
         datePublished: builtIn.updated,
         dateModified: studio?._updatedAt ?? builtIn.updated,
         author: { "@type": "Person", name: "Grace Mae" },
