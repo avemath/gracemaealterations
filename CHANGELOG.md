@@ -2,6 +2,11 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+## Still to fill in, December 2026
+
+- `feat: "Still to fill in" on Start here`: the Studio's Start here page opens with a short, live list of optional things that are still empty, each linking straight to its field: the services page header photo, the About page's second photo (or a sharper one when it's under 1200 pixels wide; today's is 896), Instagram row photos, "Where fittings happen" photos, "Gowns I've worked on", and the Google Business Profile and review links. It reads published content and refreshes whenever one of those documents is published, so each item disappears once it's filled in.
+- `test: unit/still-to-fill.test.mts` runs the real query on the fixtures (every item points at a real field), checks each rule on its own, the 1200 pixel rule, an empty list once all is filled in, and no em dashes.
+
 ## Lighter pages and search checks, December 2026
 
 - `perf: about 60 KB less JavaScript on every page`: importing next-sanity's main entry (the click-to-edit overlay in the root layout, and `createDataAttribute` in `editAttributes.ts`) made Next ship Sanity's live-preview code to every visitor, though only the Studio's "Edit on the page" uses it. The overlay and preview note now load through `DraftTools` only in draft mode, and `createDataAttribute` comes from `@sanity/visual-editing/create-data-attribute` (now a direct dependency at the version already installed). First load JS: home 202 to 141 kB, services 196 to 134 kB, portfolio 195 to 134 kB, contact 199 to 137 kB. Lighthouse (mobile, live site) before: home 74, services 72, portfolio 78, the timing guide 89, contact 94; accessibility, best practices and SEO 100, no layout shift.
