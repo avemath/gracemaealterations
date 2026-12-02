@@ -1,3 +1,4 @@
+import { stegaClean } from "@sanity/client/stega";
 import { NextRequest, NextResponse } from "next/server";
 import { getResend, CONTACT_EMAIL, FROM_EMAIL } from "@/lib/resend";
 import { bridalAlterationLabels, shoesUndergarmentLabels } from "@/lib/contactOptions";
@@ -241,8 +242,10 @@ export async function POST(req: NextRequest) {
   // If the Studio can't be reached the request still goes through, in the
   // original wording.
   const [reopensLabel, text] = await Promise.all([
-    isWaitlist ? getMergedSite().then((s) => s.reopensLabel ?? "", () => "") : "",
-    getText("forms").catch(() => textDefaults("forms")),
+    isWaitlist ? getMergedSite().then((s) => stegaClean(s.reopensLabel ?? ""), () => "") : "",
+    // Someone sending the form while previewing in the Studio has draft mode
+    // on, and the emails must not carry its invisible edit links.
+    getText("forms").then(stegaClean, () => textDefaults("forms")),
   ]);
   // Studio wording goes into HTML, so it is escaped like anything a client typed.
   const html = (template: string, vars: Record<string, string> = {}) => fill(escapeHtml(template), vars);

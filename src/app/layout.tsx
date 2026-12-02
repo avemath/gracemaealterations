@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { draftMode } from "next/headers";
+import { stegaClean } from "@sanity/client/stega";
 import { VisualEditing } from "next-sanity";
 import PreviewBar from "@/components/layout/PreviewBar";
 import { Analytics } from "@vercel/analytics/react";
@@ -64,7 +65,9 @@ export const viewport: Viewport = { themeColor: "#242020" };
 
 // ── METADATA ──────────────────────────────────────────────────
 export async function generateMetadata(): Promise<Metadata> {
-  const site = await getMergedSite();
+  // Meta tags leave the page, so never with "Edit on the page"'s invisible
+  // edit links in them.
+  const site = stegaClean(await getMergedSite());
   return {
     metadataBase: new URL("https://gracemaealterations.com"),
     title: {

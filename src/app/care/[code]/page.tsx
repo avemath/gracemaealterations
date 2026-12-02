@@ -1,3 +1,4 @@
+import { stegaClean } from "@sanity/client/stega";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,7 +15,7 @@ export const revalidate = 60;
 export async function generateMetadata(): Promise<Metadata> {
   const text = await getText("forms");
   return {
-    title: text.careTabTitle,
+    title: stegaClean(text.careTabTitle),
     robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   };
 }
