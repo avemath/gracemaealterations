@@ -29,14 +29,15 @@ export default async function NotFound() {
       className="bg-ivory min-h-[80vh] flex flex-col items-center justify-center px-6 py-24 text-center"
       aria-labelledby="not-found-heading"
     >
-      {/* Decorative large number */}
+      {/* Decorative large number, drawn as generated content like the step
+          numerals: contrast checkers and screen readers skip it, and the
+          heading below says what happened. */}
       <p
         className="font-cormorant leading-none select-none pointer-events-none mb-2"
         style={{ fontSize: "clamp(7rem, 22vw, 16rem)", color: "rgba(201,168,76,0.12)" }}
         aria-hidden="true"
-      >
-        404
-      </p>
+        data-numeral="404"
+      />
 
       <div className="w-12 h-px bg-gold mx-auto mb-8" aria-hidden="true" />
 

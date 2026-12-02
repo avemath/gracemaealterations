@@ -2,6 +2,12 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+## Accessibility on every page, December 2026
+
+- `test: axe on every route`: `tests/a11y.spec.ts` now scans all 16 routes (every guide, both landing pages, policies when published, a care page and its printable card, and the 404) plus the states a page load never shows: the open mobile menu, each contact form branch, the open portfolio lightbox and the scrolled header, at phone and desktop widths. Serious and critical issues fail the run.
+- `fix: bustle slider labels`: "Ceremony" and "Reception" under the bustle slider were 9.6px at 60% charcoal and failed contrast; they are 11px at 75%, on one line even on a phone (guides and care pages).
+- `fix: the 404's big number` is drawn as decoration like the step numerals, so it no longer fails contrast and screen readers go straight to "This page has come undone."
+
 ## Guides, landing, policies and care pages, December 2026
 
 - `fix: the bustle guide no longer scrolls sideways on phones`: the style chips scroll in their own row, but their hidden radio buttons escaped it and made the page 451px wide on a 390px phone (and the same on care pages with a bustle).
