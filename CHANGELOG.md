@@ -2,6 +2,14 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+## Dependency updates, December 2026
+
+- `chore: patch and minor updates` within the existing version ranges (`npm update` and `npm audit fix`, no `--force`): @sanity/client 7.28.0, groq-js 1.30.3, resend 6.41.0, styled-components 6.7.0, sharp 0.35.6, postcss 8.5.34, @playwright/test 1.65.2, @axe-core/playwright 4.14.1, and type packages. `npm audit` goes from 57 advisories (4 critical, 23 high) to 31 (2 critical, 13 high).
+- What's left needs major upgrades, so it isn't done here:
+  - next 14 (2 critical, several high): the critical ones are remote code execution in Next's image optimizer (switched off on this site: /_next/image is a 404) and on Windows servers (not Vercel). The ones that do apply are denial of service and cache issues in App Router server components, fixed only in Next 16. No Server Actions, rewrites or i18n are used, which rules out several more.
+  - sanity 3 (decompress, tar, zod, @sanity/cli tooling): these sit in the Studio's command line tools (export, codegen, the deploy runtime), not in anything the site or the embedded Studio serves.
+  - eslint-config-next 14 (glob, minimatch): development only.
+
 ## Still to fill in, December 2026
 
 - `feat: "Still to fill in" on Start here`: the Studio's Start here page opens with a short, live list of optional things that are still empty, each linking straight to its field: the services page header photo, the About page's second photo (or a sharper one when it's under 1200 pixels wide; today's is 896), Instagram row photos, "Where fittings happen" photos, "Gowns I've worked on", and the Google Business Profile and review links. It reads published content and refreshes whenever one of those documents is published, so each item disappears once it's filled in.
