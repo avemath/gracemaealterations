@@ -1,6 +1,6 @@
 import { stegaClean } from "@sanity/client/stega";
 import { NextRequest, NextResponse } from "next/server";
-import { getResend, CONTACT_EMAIL, FROM_EMAIL } from "@/lib/resend";
+import { getResend, CONTACT_EMAIL, FROM_EMAIL, PUBLIC_EMAIL } from "@/lib/resend";
 import { bridalAlterationLabels, shoesUndergarmentLabels } from "@/lib/contactOptions";
 import { sanitizePhotoCheck, photoCheckLines } from "@/lib/photoCheck";
 import { getMergedSite } from "@/lib/sanity.queries";
@@ -241,8 +241,14 @@ export async function POST(req: NextRequest) {
   // From Sanity, not the browser, since it goes into the confirmation email.
   // If the Studio can't be reached the request still goes through, in the
   // original wording.
-  const [reopensLabel, text] = await Promise.all([
-    isWaitlist ? getMergedSite().then((s) => stegaClean(s.reopensLabel ?? ""), () => "") : "",
+  const site = getMergedSite().catch(() => null);
+  const [reopensLabel, publicEmail, text] = await Promise.all([
+    isWaitlist ? site.then((s) => stegaClean(s?.reopensLabel ?? "")) : "",
+    // The website's address, never the inbox requests land in.
+    site.then((s) => {
+      const fromStudio = stegaClean(s?.email ?? "").trim();
+      return emailRegex.test(fromStudio) ? fromStudio : PUBLIC_EMAIL;
+    }),
     // Someone sending the form while previewing in the Studio has draft mode
     // on, and the emails must not carry its invisible edit links.
     getText("forms").then(stegaClean, () => textDefaults("forms")),
@@ -442,7 +448,7 @@ export async function POST(req: NextRequest) {
         <div style="border-top:1px solid #E8E0D8;padding:24px 0;">
           <p style="font-size:14px;line-height:1.7;color:#555;margin:0;">
             ${html(text.confirmQuestions, {
-              email: `<a href="mailto:${escapeHtml(CONTACT_EMAIL)}" style="color:${GOLD_INK};">${escapeHtml(CONTACT_EMAIL)}</a>`,
+              email: `<a href="mailto:${escapeHtml(publicEmail)}" style="color:${GOLD_INK};">${escapeHtml(publicEmail)}</a>`,
             })}
           </p>
         </div>
@@ -487,7 +493,7 @@ export async function POST(req: NextRequest) {
     const { error: clientError } = await resend.emails.send({
       from: FROM_EMAIL,
       to: email,
-      replyTo: CONTACT_EMAIL,
+      replyTo: publicEmail,
       subject: askedAboutDate ? text.confirmDateSubject : isWaitlist ? text.confirmWaitlistSubject : text.confirmSubject,
       html: confirmationEmail,
     });
