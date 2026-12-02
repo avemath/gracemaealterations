@@ -57,7 +57,9 @@ export default async function CarePage({ params }: { params: { code: string } })
   const finished = finishedLabel(card.completedOn);
   const notes = (card.careNotes ?? []).filter((n) => n.heading || n.body);
   const hasBoth = !!(card.beforeImage && card.afterImage);
-  const garment = { garment: card.garment };
+  // Mid-sentence ("Caring for your wedding gown"), so a capital typed in the
+  // Studio ("Wedding gown") comes down; a word in capitals ("LBD") stays.
+  const garment = { garment: (card.garment ?? "").replace(/^([A-Z])(?=[a-z])/, (c) => c.toLowerCase()) };
   const intro = [
     text.careThanks,
     finished ? fill(text.careAlteredOn, { date: finished }) : text.careAltered,

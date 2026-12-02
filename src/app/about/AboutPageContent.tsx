@@ -188,7 +188,7 @@ export default function AboutPageContent({ site, about, values, text }: Props) {
             >
                 <motion.p
                   variants={valNum}
-                  className="font-cormorant text-gold_ink/40 text-5xl font-light mb-2 leading-none"
+                  className="font-cormorant text-gold_ink/40 text-5xl mb-2 leading-none"
                   aria-hidden="true"
                   data-numeral={`0${i + 1}`}
                 />

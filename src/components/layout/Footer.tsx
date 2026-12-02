@@ -121,17 +121,11 @@ export default function Footer({
             </div>
           )}
 
-          {/* Policies */}
+          {/* Elsewhere: Instagram and Google. The policies page is linked in
+              the bottom row with the other pages, not under this heading. */}
           <div>
-            <h2 className={columnHeading}>{hasPolicies ? text.footerPoliciesHeading : text.footerElsewhereHeading}</h2>
+            <h2 className={columnHeading}>{text.footerElsewhereHeading}</h2>
             <ul>
-              {hasPolicies && (
-                <li>
-                  <Link href="/policies" className={`${linkClass} inline-block`}>
-                    {text.footerPoliciesLink}
-                  </Link>
-                </li>
-              )}
               <li>
                 <a
                   href={instagramUrl}
@@ -171,6 +165,7 @@ export default function Footer({
                 ...(guides.some((g) => !g.href) ? [{ label: text.navGuides, href: "/guides" }] : []),
                 { label: text.navAbout, href: "/about" },
                 { label: text.navContact, href: "/contact" },
+                ...(hasPolicies ? [{ label: text.footerPoliciesLink, href: "/policies" }] : []),
               ].map((link) => (
                 <li key={link.href}>
                   <Link

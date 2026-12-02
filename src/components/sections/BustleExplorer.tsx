@@ -462,7 +462,7 @@ export default function BustleExplorer({
                   type="button"
                   aria-pressed={view === v}
                   onClick={() => pickView(v)}
-                  className={`font-jost text-[0.65rem] tracking-[0.18em] uppercase px-3 py-2 min-h-[40px] transition-colors duration-200 ${
+                  className={`font-jost text-xs tracking-[0.18em] uppercase px-3 py-2 min-h-[40px] transition-colors duration-200 ${
                     view === v ? "bg-ivory text-near_black" : "text-ivory/80"
                   }`}
                 >
@@ -477,7 +477,7 @@ export default function BustleExplorer({
             than over it, so a cathedral train is never hidden behind it; the
             height is held so the page doesn't jump as the words change. */}
         <div className="px-4 sm:px-6 pb-4 pt-1" aria-hidden="true">
-          <p className="font-jost text-[0.65rem] tracking-[0.18em] uppercase text-gold">
+          <p className="font-jost text-xs tracking-[0.18em] uppercase text-gold">
             {stages[stage]} · {fill(text.bustleStepCount, { step: stage + 1, total: stages.length })}
           </p>
           <p
@@ -623,7 +623,7 @@ const Choices = memo(function Choices({
             clear there's more. Wider screens wrap. */}
         <div
           ref={rowRef}
-          className="-mx-6 px-6 sm:mx-0 sm:px-0 flex gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap snap-x scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,transparent,#000_1.5rem,#000_calc(100%_-_2.5rem),transparent)] sm:[mask-image:none]"
+          className="relative -mx-6 px-6 sm:mx-0 sm:px-0 flex gap-2 overflow-x-auto sm:overflow-visible sm:flex-wrap snap-x scroll-px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,transparent,#000_1.5rem,#000_calc(100%_-_2.5rem),transparent)] sm:[mask-image:none]"
         >
           {ORDER.map((id) => (
             <label key={id} data-style={id} className={`${chip(style === id)} snap-start shrink-0`}>

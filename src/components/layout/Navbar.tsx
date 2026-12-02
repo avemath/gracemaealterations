@@ -54,18 +54,14 @@ export default function Navbar({
   // Close menu on route change
   useEffect(() => { setMenuOpen(false); }, [pathname]);
 
-  // Always the light header. The dark see-through bar it used to start with
-  // read as a grey smudge over the ivory heroes (home, services, about), and
-  // one steady header looks calmer from page to page. Scrolling only deepens
-  // its shadow.
-  const showBg = true;
-
   return (
     <>
       {/* ── HEADER — z-50 so it always floats above the mobile menu ── */}
       <header className="fixed top-0 left-0 right-0 z-50" role="banner">
 
-        {/* Ivory background */}
+        {/* Always the light header: the dark see-through bar it used to start
+            with read as a grey smudge over the ivory heroes. Scrolling only
+            deepens its shadow. */}
         <div
           className={`absolute inset-0 pointer-events-none transition-shadow duration-500 backdrop-blur-md ${scrolled ? "shadow-[0_1px_0_rgba(232,224,216,0.9),0_6px_24px_rgba(28,28,28,0.06)]" : "shadow-[0_1px_0_rgba(232,224,216,0.8)]"}`}
           style={{ background: "rgba(250,247,242,0.93)" }}
@@ -79,8 +75,7 @@ export default function Navbar({
           {/* Logo / Name */}
           <Link
             href="/"
-            className={`font-cormorant italic text-xl lg:text-2xl transition-colors duration-300 tracking-wide ${showBg ? "text-gold_ink hover:text-charcoal" : "text-gold_light hover:text-ivory"}`}
-            style={showBg ? undefined : { textShadow: "0 1px 3px rgba(0,0,0,0.55)" }}
+            className="font-cormorant italic text-xl lg:text-2xl transition-colors duration-300 tracking-wide text-gold_ink hover:text-charcoal"
             aria-label={fill(text.navHomeLabel, { business: businessName })}
           >
             {siteName}
@@ -94,18 +89,15 @@ export default function Navbar({
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
                 className={`relative font-jost font-medium text-[0.8125rem] tracking-[0.16em] uppercase transition-colors duration-300 group ${
-                  showBg
-                    ? pathname === link.href ? "text-charcoal" : "text-gold_ink hover:text-charcoal"
-                    : pathname === link.href ? "text-gold_light" : "text-ivory hover:text-gold_light"
+                  pathname === link.href ? "text-charcoal" : "text-gold_ink hover:text-charcoal"
                 }`}
-                style={showBg ? undefined : { textShadow: "0 1px 3px rgba(0,0,0,0.55)" }}
               >
                 {link.label}
                 {/* Sliding underline */}
                 <span
-                  className={`absolute -bottom-0.5 left-0 h-px transition-all duration-300 ${
-                    showBg ? "bg-gold_ink" : "bg-ivory"
-                  } ${pathname === link.href ? "w-full" : "w-0 group-hover:w-full"}`}
+                  className={`absolute -bottom-0.5 left-0 h-px bg-gold_ink transition-all duration-300 ${
+                    pathname === link.href ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
                   aria-hidden="true"
                 />
               </Link>
@@ -125,7 +117,7 @@ export default function Navbar({
             {(["origin-center", "", "origin-center"] as const).map((origin, idx) => (
               <motion.span
                 key={idx}
-                className={`w-6 h-px block ${origin} transition-colors duration-500 ${showBg ? "bg-gold_ink" : "bg-ivory"}`}
+                className={`w-6 h-px block ${origin} bg-gold_ink`}
                 animate={
                   idx === 1
                     ? menuOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }

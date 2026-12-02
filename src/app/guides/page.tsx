@@ -63,8 +63,8 @@ export default async function GuidesPage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-14 lg:py-20 px-6" aria-label="All guides">
-        <div className="max-w-5xl mx-auto">
+      <section className="bg-ivory py-14 lg:py-20" aria-label="All guides">
+        <div className="max-w-5xl mx-auto px-6 lg:px-12">
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-10">
             {guides.map((guide) => (
               <li key={guide.key}>

@@ -176,7 +176,7 @@ export default function HemExplorer({ text }: { text: HemText }) {
         </svg>
 
         <div className="px-4 sm:px-6 pb-5 pt-1">
-          <p className="font-jost text-[0.65rem] tracking-[0.18em] uppercase text-gold">
+          <p className="font-jost text-xs tracking-[0.16em] uppercase text-gold">
             {brk.label} · {shoe.label} · {legName}
             {choice.slanted ? ` · ${text.hemSlantShort}` : ""}
           </p>

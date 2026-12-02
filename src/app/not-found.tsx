@@ -31,7 +31,7 @@ export default async function NotFound() {
     >
       {/* Decorative large number */}
       <p
-        className="font-cormorant font-light leading-none select-none pointer-events-none mb-2"
+        className="font-cormorant leading-none select-none pointer-events-none mb-2"
         style={{ fontSize: "clamp(7rem, 22vw, 16rem)", color: "rgba(201,168,76,0.12)" }}
         aria-hidden="true"
       >

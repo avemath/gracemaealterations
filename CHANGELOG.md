@@ -2,6 +2,17 @@
 
 Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 
+## Guides, landing, policies and care pages, December 2026
+
+- `fix: the bustle guide no longer scrolls sideways on phones`: the style chips scroll in their own row, but their hidden radio buttons escaped it and made the page 451px wide on a 390px phone (and the same on care pages with a bustle).
+- `fix: one left edge`: on computers the text under the hero started 48px left of the heading on the guides index, every guide, the policies page and both landing pages. Body and hero now share a box.
+- `fix: care pages read naturally`: "Caring for your Wedding gown" is now "Caring for your wedding gown" when the garment is typed with a capital (words in capitals, like "LBD", stay).
+- `change: footer`: the last column is always "Elsewhere" (Instagram and, once set, the Google review link). Once the policies page is live, its link goes in the bottom row with the other pages instead of heading a column with Instagram under it. The Studio's "Last column: heading (policies published)" box is gone.
+- `change: readable small labels`: eyebrow labels (like "Guides", "Good to know", "Care notes") are 12px everywhere instead of 11px on phones, and the hem and bustle explorers' captions and the Back/Side switch are 12px instead of 10.4px.
+- `chore`: the dark header's leftover code is gone from the Navbar (it has been the light header for good), and `font-light` is off the big decorative numerals (Gelasio's lightest weight is the regular one).
+- `test`: the fixtures carry one made-up care card (no client name, test notes, borrowed portfolio photos), added by `export-sanity-fixtures.mjs` so it survives re-exports. `tests/pages.spec.ts` checks no page is wider than a phone, hero and body share a left edge, labels are at least 12px, the care page, the footer column and the light header. The "tall element reveals" test re-adds its element if the page drops it under load, which made it flaky.
+- Reviewed at 390px and 1440px with no other changes needed: the mobile menu, the 404, the fitting bag checklist and the timing guide's calculator.
+
 ## Edit on the page safety check, December 2026
 
 - `fix: page titles in Edit on the page`: draft mode puts invisible edit links (stega) in every Sanity string, and the title tidy-up could no longer see the "| Grace Mae" ending, so previews showed titles like "Wedding Dress Alteration Guides | Grace Mae | Pittsburgh | Grace Mae". Titles, descriptions, Open Graph and Twitter tags and all structured data are now cleaned with `stegaClean` (`brandTitle`, `pageMetadata`, `shortDescription`, `jsonLdHtml`, the root layout and care pages).

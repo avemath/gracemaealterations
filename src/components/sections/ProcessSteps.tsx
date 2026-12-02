@@ -61,7 +61,7 @@ export default function ProcessSteps({
               className="group bg-near_black p-8 lg:p-10 flex flex-col gap-4 transition-colors duration-300 hover:bg-ivory/[0.04]"
             >
               <p
-                className="font-cormorant font-light leading-none text-[4.5rem] text-gold/45 transition-colors duration-300 group-hover:text-gold/55"
+                className="font-cormorant leading-none text-[4.5rem] text-gold/45 transition-colors duration-300 group-hover:text-gold/55"
                 aria-hidden="true"
                 data-numeral={numeral(i)}
               />
@@ -100,7 +100,7 @@ export default function ProcessSteps({
               />
               <div className="flex items-center gap-3 mb-2">
                 <p
-                  className="font-cormorant text-gold/45 text-3xl font-light leading-none"
+                  className="font-cormorant text-gold/45 text-3xl leading-none"
                   aria-hidden="true"
                   data-numeral={numeral(i)}
                 />

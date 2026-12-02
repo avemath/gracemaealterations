@@ -154,8 +154,8 @@ export default async function GuidePage({ params }: { params: { slug: string } }
           </section>
         )}
 
-        <section className="bg-ivory py-14 lg:py-20 px-6">
-          <div className="max-w-3xl mx-auto">
+        <section className="bg-ivory py-14 lg:py-20">
+          <div className="max-w-3xl mx-auto px-6 lg:px-12">
             {checklist.length > 0 ? (
               <FittingChecklist items={checklist} text={toolText(text, "bag")} />
             ) : guide.body && guide.body.length > 0 && (
