@@ -6,6 +6,9 @@ Newest first. Grace facing notes live in `site/content/FOR-GRACE.md`.
 ## Client emails use the website's address, December 2026
 
 - `fix: confirmation email`: the line "reach me at ..." and the Reply button in the email clients get now use the website's address (Site Settings' Email, falling back to inquiries@gracemaealterations.com, which forwards to Grace), never the private inbox requests are delivered to.
+## Thank-you wording, December 2026
+
+- `fix: contact thank-you`: says the message "has been sent" rather than "received", and no longer repeats "I read every message myself and reply as soon as I can", which already shows underneath from Site Settings. The live wording is the Contact Page's "Success State: Message (normal booking)" in the Studio.
 
 ## Next.js 16, React 19 and Sanity 6, December 2026
 

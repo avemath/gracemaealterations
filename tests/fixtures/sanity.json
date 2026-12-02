@@ -767,7 +767,7 @@
    }
   },
   "successHeading": "Thank you.",
-  "successMessage": "Your message has been received. Check your inbox: I've sent a confirmation with next steps. I read every message myself and reply as soon as I can.",
+  "successMessage": "Your message has been sent. Check your inbox for a confirmation with next steps.",
   "waitlistBannerBold": "I'm currently fully booked.",
   "waitlistBannerText": "Fill out the form below to join my waitlist. I'll reach out as soon as a spot opens up.",
   "waitlistSuccessMessage": "You're on my waitlist. I'll reach out as soon as a spot opens up."
