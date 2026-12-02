@@ -55,12 +55,12 @@ export const contactPage = defineType({
     defineField({
       name: "successMessage",
       title: "Success State: Message (normal booking)",
-      description: "Body text shown after a regular booking inquiry is submitted.",
+      description: "Shown after someone sends a tailoring or repair request. The line under it (\"I read every message myself...\") comes from Site Settings, Response time, so don't repeat it here.",
       group: "messages",
       type: "text",
       rows: 3,
       initialValue:
-        "Your message has been received. Check your inbox: I've sent a confirmation with next steps. I read every message myself and reply as soon as I can.",
+        "Your message has been sent. Check your inbox for a confirmation with next steps.",
     }),
     defineField({
       name: "waitlistSuccessMessage",
