@@ -72,7 +72,13 @@ test("axe: the mobile menu, open", async ({ page }, testInfo) => {
   await hydrated(page, "header button[aria-controls]");
   await page.locator("header button[aria-controls]").click();
   await expect(page.locator("#mobile-menu")).toBeVisible();
-  await page.waitForTimeout(500);
+  // Reduced motion still fades opacity in, and a slow CI runner caught the
+  // menu mid-fade (blended colours fail contrast). Wait until it has landed.
+  await page.waitForFunction(() =>
+    [document.getElementById("mobile-menu"), ...document.querySelectorAll("#mobile-menu *")].every(
+      (el) => !el || parseFloat(getComputedStyle(el as Element).opacity) === 1
+    )
+  );
   await expectNoBlocking(page, testInfo, "mobile menu");
 });
 
@@ -92,6 +98,11 @@ test("axe: the portfolio lightbox, open", async ({ page }, testInfo) => {
   await hydrated(page, '[role="button"][aria-label^="View "]');
   await page.locator('[role="button"][aria-label^="View "]').first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
-  await page.waitForTimeout(500);
+  // Same as the menu: wait for the fade to land before checking colours.
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('[role="dialog"], [role="dialog"] *')].every(
+      (el) => parseFloat(getComputedStyle(el).opacity) === 1
+    )
+  );
   await expectNoBlocking(page, testInfo, "lightbox", '[role="dialog"]');
 });
